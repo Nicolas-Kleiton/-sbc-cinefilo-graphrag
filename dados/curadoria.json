@@ -1,0 +1,77 @@
+{
+ "descricao": "Fatos acrescentados à mão, que o Wikidata não registra: influências (com a evidência), uma sequência e os títulos usados no Brasil quando o Wikidata só tem o título original.",
+ "influenciou": [
+  {
+   "de": "Q2001",
+   "para": "Q25191",
+   "evidencia": "Christopher Nolan cita 2001: Uma Odisseia no Espaço, de Kubrick, como uma de suas maiores influências e apresentou a versão restaurada em 70 mm no Festival de Cannes de 2018."
+  },
+  {
+   "de": "Q2001",
+   "para": "Q3371986",
+   "evidencia": "Jordan Peele apontou O Iluminado, de Kubrick, entre os filmes que inspiraram Nós (Us, 2019)."
+  },
+  {
+   "de": "Q7374",
+   "para": "Q495980",
+   "evidencia": "Bong Joon-ho cita Alfred Hitchcock como uma de suas principais referências de suspense."
+  },
+  {
+   "de": "Q41148",
+   "para": "Q495980",
+   "evidencia": "No discurso do Oscar de 2020, Bong Joon-ho disse ter estudado os filmes de Martin Scorsese e citou a frase dele: 'o mais pessoal é o mais criativo'."
+  },
+  {
+   "de": "Q8877",
+   "para": "Q3371986",
+   "evidencia": "Jordan Peele citou Tubarão e Contatos Imediatos do Terceiro Grau, de Spielberg, como referências para Não! Não Olhe! (Nope, 2022)."
+  },
+  {
+   "de": "Q56005",
+   "para": "Q548823",
+   "evidencia": "Denis Villeneuve diz que Blade Runner, de Ridley Scott, marcou sua juventude, e dirigiu a continuação Blade Runner 2049."
+  }
+ ],
+ "sequencia_de": [
+  {
+   "filme": "Q109228991",
+   "anterior": "Q60834962"
+  }
+ ],
+ "titulos_pt": {
+  "Q103474": "2001: Uma Odisseia no Espaço",
+  "Q47703": "O Poderoso Chefão",
+  "Q47221": "Taxi Driver: Motorista de Táxi",
+  "Q103569": "Alien, o Oitavo Passageiro",
+  "Q186341": "O Iluminado",
+  "Q104814": "Aliens, o Resgate",
+  "Q42047": "Os Bons Companheiros",
+  "Q170564": "O Exterminador do Futuro 2: O Julgamento Final",
+  "Q104137": "Os Imperdoáveis",
+  "Q134773": "Forrest Gump: O Contador de Histórias",
+  "Q172241": "Um Sonho de Liberdade",
+  "Q270215": "Contato",
+  "Q190050": "Clube da Luta",
+  "Q221586": "Sobre Meninos e Lobos",
+  "Q184255": "Menina de Ouro",
+  "Q221090": "Filhos da Esperança",
+  "Q163872": "Batman: O Cavaleiro das Trevas",
+  "Q189330": "Batman: O Cavaleiro das Trevas Ressurge",
+  "Q26751": "Lunar",
+  "Q1212650": "Incêndios",
+  "Q210364": "Ilha do Medo",
+  "Q3404003": "Os Suspeitos",
+  "Q15648198": "Whiplash: Em Busca da Perfeição",
+  "Q17337292": "Sicario: Terra de Ninguém",
+  "Q18002795": "O Regresso",
+  "Q20856802": "La La Land: Cantando Estações",
+  "Q21527875": "Moonlight: Sob a Luz do Luar",
+  "Q25136228": "Aniquilação",
+  "Q56000996": "Nós",
+  "Q107176162": "Não! Não Olhe!",
+  "Q202548": "Um Corpo que Cai",
+  "Q117037697": "Anatomia de uma Queda",
+  "Q190525": "Amnésia",
+  "Q488222": "O Hospedeiro"
+ }
+}
