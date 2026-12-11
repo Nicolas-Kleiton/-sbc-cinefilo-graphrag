@@ -1,0 +1,155 @@
+"""Testes que rodam sem o Memgraph e sem chave de API.
+
+    python -m pytest -q
+"""
+import json
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "src"))
+
+import assistente  # noqa: E402
+import avaliar  # noqa: E402
+import ferramentas  # noqa: E402
+import grafo  # noqa: E402
+import visualizacao  # noqa: E402
+
+
+# --------------------------------------------------------------------------- trava de leitura
+@pytest.mark.parametrize("consulta", [
+    "MATCH (f:Filme) RETURN f.titulo",
+    "MATCH (f:Filme) WHERE f.titulo = 'Set It Up' RETURN f",          # 'Set' dentro de texto
+    "MATCH (f:Filme {titulo: 'Delete'}) RETURN f LIMIT 5",
+    "OPTIONAL MATCH (p:Pessoa) RETURN count(p)",
+    "WITH 1 AS x RETURN x",
+    "MATCH (f:Filme)-[:DIRIGIDO_POR]->(p) RETURN p.nome, count(f) AS n ORDER BY n DESC",
+])
+def test_aceita_leitura(consulta):
+    assert grafo.validar_somente_leitura(consulta)
+
+
+@pytest.mark.parametrize("consulta", [
+    "MATCH (n) DETACH DELETE n",
+    "CREATE (:Filme {titulo: 'x'})",
+    "MATCH (f:Filme) SET f.nota = 10 RETURN f",
+    "MERGE (p:Pessoa {nome: 'x'})",
+    "MATCH (f) RETURN f; MATCH (n) DELETE n",
+    "CALL mg.procedures() YIELD name RETURN name",
+    "DROP INDEX ON :Filme(busca)",
+    "MATCH (f) REMOVE f.titulo RETURN f",
+    "LOAD CSV FROM 'x' AS l RETURN l",
+    "SHOW INDEX INFO",
+    "",
+])
+def test_recusa_escrita(consulta):
+    with pytest.raises(grafo.ConsultaRecusada):
+        grafo.validar_somente_leitura(consulta)
+
+
+def test_acrescenta_limit():
+    assert grafo.validar_somente_leitura("MATCH (f:Filme) RETURN f").endswith(f"LIMIT {grafo.LIMITE_LINHAS}")
+    assert grafo.validar_somente_leitura("MATCH (f:Filme) RETURN f LIMIT 3").endswith("LIMIT 3")
+
+
+def test_normalizar():
+    assert grafo.normalizar("Tropa de Elite 2: o Inimigo agora É Outro") == "tropa de elite 2 o inimigo agora e outro"
+    assert grafo.normalizar("Bong Joon-ho") == "bong joon ho"
+
+
+# --------------------------------------------------------------------------- avaliação
+def test_acerto_lista_e_variantes():
+    variantes = {"Interestelar": {"interestelar", "interstellar"}}
+    assert avaliar.acerto("Recomendo Interstellar e Duna.", ["Interestelar", "Duna"], None, variantes) == 1.0
+    assert avaliar.acerto("Só Duna.", ["Interestelar", "Duna"], None, variantes) == 0.5
+
+
+def test_acerto_numero():
+    assert avaliar.acerto("A base tem 8 filmes dele.", [8], "numero", {}) == 1.0
+    assert avaliar.acerto("São oito filmes.", [8], "numero", {}) == 1.0
+    assert avaliar.acerto("São 18 filmes.", [8], "numero", {}) == 0.0
+
+
+# --------------------------------------------------------------------------- dados
+def test_base_coerente():
+    base = json.loads((RAIZ / "dados" / "base.json").read_text(encoding="utf-8"))
+    filmes = {f["id"] for f in base["filmes"]}
+    pessoas = {p["id"] for p in base["pessoas"]}
+    assert len(filmes) >= 100
+    for tipo in ("DIRIGIDO_POR", "ROTEIRIZADO_POR", "TEM_NO_ELENCO", "TRILHA_SONORA_DE"):
+        for f, p in base["relacoes"][tipo]:
+            assert f in filmes and p in pessoas, (tipo, f, p)
+    curadoria = json.loads((RAIZ / "dados" / "curadoria.json").read_text(encoding="utf-8"))
+    for inf in curadoria["influenciou"]:
+        assert inf["de"] in pessoas and inf["para"] in pessoas and inf["evidencia"]
+    assert set(curadoria["titulos_pt"]) <= filmes
+
+
+def test_perguntas_de_avaliacao_sao_leitura():
+    perguntas = json.loads((RAIZ / "avaliacao" / "perguntas.json").read_text(encoding="utf-8"))["perguntas"]
+    assert len(perguntas) >= 20
+    for p in perguntas:
+        grafo.validar_somente_leitura(p["gabarito_cypher"])
+        assert p["categoria"] in ("fato", "base")
+
+
+# --------------------------------------------------------------------------- ferramentas
+def test_declaracoes_validas_para_o_gemini():
+    from google.genai import types
+    nomes = {d["name"] for d in ferramentas.DECLARACOES}
+    assert nomes == set(ferramentas.FERRAMENTAS)
+    for d in ferramentas.DECLARACOES:
+        types.FunctionDeclaration(**d)
+
+
+def test_ferramenta_desconhecida_vira_erro():
+    assert "erro" in ferramentas.executar_ferramenta("apagar_tudo", {})["dados"]
+
+
+def test_consulta_recusada_volta_para_o_llm():
+    saida = ferramentas.consultar_cypher("MATCH (n) DETACH DELETE n")
+    assert "recusada" in saida["dados"]["erro"]
+
+
+def test_visualizacao():
+    e = {"de": {"id": "Q1", "nome": "Interestelar", "rotulo": "Filme"}, "tipo": "DIRIGIDO_POR",
+         "para": {"id": "Q2", "nome": "Christopher Nolan", "rotulo": "Pessoa"}}
+    assert "Christopher Nolan" in visualizacao.html_do_grafo([e])
+    assert visualizacao.texto_da_evidencia(e) == "Interestelar → dirigido por → Christopher Nolan"
+
+
+# --------------------------------------------------------------------------- laço do agente
+class ClienteFalso:
+    """Imita o Gemini: na 1ª chamada pede uma ferramenta; na 2ª, responde em texto."""
+
+    def __init__(self):
+        self.chamadas = 0
+        self.models = self
+
+    def generate_content(self, model, contents, config):
+        self.chamadas += 1
+        if self.chamadas == 1:
+            chamada = SimpleNamespace(name="buscar", args={"nome": "Interestelar"})
+            return SimpleNamespace(function_calls=[chamada], text=None,
+                                   candidates=[SimpleNamespace(content=assistente.types.Content(
+                                       role="model", parts=[assistente.types.Part(text="...")]))])
+        # a resposta da ferramenta precisa ter chegado ao modelo
+        assert contents[-1].parts[0].function_response.name == "buscar"
+        return SimpleNamespace(function_calls=None, text="Interestelar está na base.", candidates=[])
+
+
+def test_laco_do_agente(monkeypatch):
+    falso = ClienteFalso()
+    monkeypatch.setattr(assistente, "cliente", lambda: falso)
+    monkeypatch.setattr(ferramentas, "FERRAMENTAS", {**ferramentas.FERRAMENTAS, "buscar": lambda nome, tipo=None: {
+        "dados": {"encontrados": [{"id": "Q13417189", "nome": "Interestelar", "tipo": "Filme"}]},
+        "evidencias": [{"de": {"id": "Q13417189", "nome": "Interestelar", "rotulo": "Filme"},
+                        "tipo": "DIRIGIDO_POR", "para": {"id": "Q25191", "nome": "Christopher Nolan",
+                                                         "rotulo": "Pessoa"}}]}})
+    saida = assistente.perguntar("Interestelar está na base?")
+    assert saida["resposta"] == "Interestelar está na base."
+    assert [p["ferramenta"] for p in saida["passos"]] == ["buscar"]
+    assert len(saida["evidencias"]) == 1
