@@ -1,0 +1,117 @@
+titulo_en,ano,grupo,qid
+2001: A Space Odyssey,1968,mp4,Q103474
+The Shining,1980,mp4,Q186341
+Toy Story,1995,mp4,Q171048
+Toy Story 2,1999,mp4,Q187266
+Million Dollar Baby,2004,mp4,Q184255
+The Dark Knight,2008,mp4,Q163872
+Inception,2010,mp4,Q25188
+Toy Story 3,2010,mp4,Q187278
+Interstellar,2014,mp4,Q13417189
+Arrival,2016,mp4,Q20382729
+Blade Runner 2049,2017,mp4,Q21500755
+Get Out,2017,mp4,Q25136235
+Free Solo,2018,mp4,Q58814632
+Parasite,2019,mp4,Q61448040
+Dune,2021,mp4,Q60834962
+Oppenheimer,2023,mp4,Q108839994
+Dune: Part Two,2024,mp4,Q109228991
+Memento,2000,nolan,Q190525
+Batman Begins,2005,nolan,Q166262
+The Prestige,2006,nolan,Q46551
+The Dark Knight Rises,2012,nolan,Q189330
+Dunkirk,2017,nolan,Q21935651
+Tenet,2020,nolan,Q63985561
+Incendies,2010,villeneuve,Q1212650
+Prisoners,2013,villeneuve,Q3404003
+Enemy,2013,villeneuve,Q2844879
+Sicario,2015,villeneuve,Q17337292
+Dr. Strangelove,1964,kubrick,Q105702
+A Clockwork Orange,1971,kubrick,Q181086
+Barry Lyndon,1975,kubrick,Q471716
+Full Metal Jacket,1987,kubrick,Q243439
+Eyes Wide Shut,1999,kubrick,Q209481
+Us,2019,peele,Q56000996
+Nope,2022,peele,Q107176162
+Memories of Murder,2003,bong,Q488169
+The Host,2006,bong,Q488222
+Snowpiercer,2013,bong,Q492908
+Okja,2017,bong,Q23932553
+Mickey 17,2025,bong,Q112977213
+Solaris,1972,ficcao,Q125772
+Star Wars,1977,ficcao,Q17738
+Alien,1979,ficcao,Q103569
+Stalker,1979,ficcao,Q200437
+Blade Runner,1982,ficcao,Q184843
+E.T. the Extra-Terrestrial,1982,ficcao,Q11621
+Back to the Future,1985,ficcao,Q91540
+Aliens,1986,ficcao,Q104814
+Terminator 2: Judgment Day,1991,ficcao,Q170564
+Jurassic Park,1993,ficcao,Q167726
+Contact,1997,ficcao,Q270215
+The Matrix,1999,ficcao,Q83495
+Children of Men,2006,ficcao,Q221090
+Moon,2009,ficcao,Q26751
+Gravity,2013,ficcao,Q2579784
+Her,2013,ficcao,Q788822
+Ex Machina,2014,ficcao,Q16635326
+The Martian,2015,ficcao,Q18547944
+Annihilation,2018,ficcao,Q25136228
+Everything Everywhere All at Once,2022,ficcao,Q83808444
+Vertigo,1958,classicos,Q202548
+Psycho,1960,classicos,Q163038
+The Godfather,1972,classicos,Q47703
+Taxi Driver,1976,classicos,Q47221
+Goodfellas,1990,classicos,Q42047
+The Silence of the Lambs,1991,classicos,Q133654
+Unforgiven,1992,classicos,Q104137
+Schindler's List,1993,classicos,Q483941
+Pulp Fiction,1994,classicos,Q104123
+The Shawshank Redemption,1994,classicos,Q172241
+Forrest Gump,1994,classicos,Q134773
+Titanic,1997,classicos,Q44578
+Fight Club,1999,classicos,Q190050
+Spirited Away,2001,animacao,Q155653
+Finding Nemo,2003,animacao,Q132863
+Ratatouille,2007,animacao,Q170035
+WALL-E,2008,animacao,Q104905
+Up,2009,animacao,Q174811
+Inside Out,2015,animacao,Q6144664
+Coco,2017,animacao,Q5815826
+Mystic River,2003,recentes,Q221586
+Gran Torino,2008,recentes,Q126699
+The Social Network,2010,recentes,Q185888
+Shutter Island,2010,recentes,Q210364
+The Wolf of Wall Street,2013,recentes,Q1392744
+Whiplash,2014,recentes,Q15648198
+The Revenant,2015,recentes,Q18002795
+La La Land,2016,recentes,Q20856802
+Moonlight,2016,recentes,Q21527875
+Joker,2019,recentes,Q42759035
+Killers of the Flower Moon,2023,recentes,Q66316924
+Poor Things,2023,recentes,Q108760382
+Anatomy of a Fall,2023,recentes,Q117037697
+Barbie,2023,recentes,Q55436290
+The Given Word,1962,brasil,Q1482269
+Barren Lives,1963,brasil,Q2192521
+Black God White Devil,1964,brasil,Q1884859
+Bye Bye Brasil,1979,brasil,Q3283322
+Pixote,1981,brasil,Q736916
+Central Station,1998,brasil,Q1054036
+Me You Them,2000,brasil,Q1551080
+A Dog's Will,2000,brasil,Q3282983
+Behind the Sun,2001,brasil,Q688570
+City of God,2002,brasil,Q220741
+Madame Satã,2002,brasil,Q3102024
+Carandiru,2003,brasil,Q2280159
+Lisbela and the Prisoner,2003,brasil,Q10318896
+Cinema Aspirins and Vultures,2005,brasil,Q3284549
+Elite Squad,2007,brasil,Q282781
+Elite Squad: The Enemy Within,2010,brasil,Q142695
+Neighboring Sounds,2012,brasil,Q4414346
+The Second Mother,2015,brasil,Q18703886
+Aquarius,2016,brasil,Q23833608
+Bacurau,2019,brasil,Q63246555
+Mars One,2022,brasil,Q111461358
+I'm Still Here,2024,brasil,Q124262351
+The Secret Agent,2025,brasil,Q132531438
