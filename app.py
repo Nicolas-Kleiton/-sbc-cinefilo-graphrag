@@ -173,6 +173,9 @@ with aba_avaliacao:
     else:
         dados = json.loads(RESULTADOS_AVALIACAO.read_text(encoding="utf-8"))
         resumo = dados["resumo"]
+        if dados.get("respondidas", 0) < dados.get("total", 0):
+            st.warning(f"Avaliação parcial: {dados['respondidas']} de {dados['total']} perguntas. "
+                       "Rode `python src/avaliar.py` de novo para continuar.")
         cols = st.columns(len(resumo))
         for col, (categoria, valores) in zip(cols, resumo.items()):
             col.metric(f"{categoria} · com grafo", f"{valores['com_grafo']:.0%}")
