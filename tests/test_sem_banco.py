@@ -86,6 +86,10 @@ def test_base_coerente():
     for inf in curadoria["influenciou"]:
         assert inf["de"] in pessoas and inf["para"] in pessoas and inf["evidencia"]
     assert set(curadoria["titulos_pt"]) <= filmes
+    pessoas |= {p["id"] for p in curadoria["pessoas"]}
+    for credito in curadoria["creditos"]:
+        assert credito["filme"] in filmes and credito["pessoa"] in pessoas and credito["evidencia"]
+        assert credito["tipo"] in base["relacoes"]
 
 
 def test_perguntas_de_avaliacao_sao_leitura():
@@ -153,3 +157,31 @@ def test_laco_do_agente(monkeypatch):
     assert saida["resposta"] == "Interestelar está na base."
     assert [p["ferramenta"] for p in saida["passos"]] == ["buscar"]
     assert len(saida["evidencias"]) == 1
+
+
+def test_diversificar_limita_filmes_do_mesmo_diretor(monkeypatch):
+    monkeypatch.setattr(grafo, "executar", lambda *a, **k: [
+        {"id": "a", "diretores": ["nolan"]}, {"id": "b", "diretores": ["nolan"]},
+        {"id": "c", "diretores": ["nolan"]}, {"id": "d", "diretores": ["cuaron"]}])
+    candidatos = [{"id": x} for x in "abcd"]
+    assert [c["id"] for c in ferramentas._diversificar(candidatos, 3)] == ["a", "b", "d"]
+    assert [c["id"] for c in ferramentas._diversificar(candidatos, 4)] == ["a", "b", "d", "c"]
+
+
+def test_cota_diaria_nao_tenta_de_novo(monkeypatch):
+    from google.genai import errors
+
+    class Cliente:
+        chamadas = 0
+
+        class models:  # noqa: N801
+            @staticmethod
+            def generate_content(**_):
+                Cliente.chamadas += 1
+                raise errors.ClientError(429, {"error": {"message":
+                    "Quota exceeded for metric: generate_content_free_tier_requests, "
+                    "quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier"}})
+
+    with pytest.raises(assistente.CotaEsgotada):
+        assistente._gerar(Cliente, [], None)
+    assert Cliente.chamadas == 1
