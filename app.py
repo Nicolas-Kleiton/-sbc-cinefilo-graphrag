@@ -168,10 +168,12 @@ with aba_explorar:
 with aba_avaliacao:
     st.markdown("Comparação entre o Cinéfilo (com o grafo) e o mesmo LLM sem o grafo, "
                 "nas perguntas de `avaliacao/perguntas.json`. Gere com `python src/avaliar.py`.")
-    if not RESULTADOS_AVALIACAO.exists():
+    dados = (json.loads(RESULTADOS_AVALIACAO.read_text(encoding="utf-8"))
+             if RESULTADOS_AVALIACAO.exists() else {})
+    # Sem nenhuma pergunta avaliada (ex.: a cota acabou na primeira), não há o que mostrar
+    if not dados.get("resultados"):
         st.info("Ainda não há resultados. Rode `python src/avaliar.py`.")
     else:
-        dados = json.loads(RESULTADOS_AVALIACAO.read_text(encoding="utf-8"))
         resumo = dados["resumo"]
         if dados.get("respondidas", 0) < dados.get("total", 0):
             st.warning(f"Avaliação parcial: {dados['respondidas']} de {dados['total']} perguntas. "

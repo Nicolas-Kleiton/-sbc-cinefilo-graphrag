@@ -128,6 +128,10 @@ def main():
         resultados.append(r)
         gravar(resultados, len(perguntas))
 
+    if not resultados:
+        print("\nNenhuma pergunta avaliada; nada foi gravado.")
+        return
+
     # mantém a ordem do arquivo de perguntas
     ordem = {p["pergunta"]: i for i, p in enumerate(perguntas)}
     resultados.sort(key=lambda r: ordem[r["pergunta"]])
