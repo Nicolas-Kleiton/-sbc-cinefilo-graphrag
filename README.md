@@ -40,6 +40,7 @@ Outros comandos:
 
 | Comando | O que faz |
 |---|---|
+| `Cinefilo_GraphRAG.ipynb` | Notebook da apresentação: grafo, regras, ferramentas, GraphRAG, comparação e avaliação. Guarda as respostas do Gemini em `avaliacao/respostas_notebook.json` para não gastar cota de novo |
 | `python src/assistente.py "sua pergunta"` | Pergunta pelo terminal e mostra as ferramentas usadas |
 | `python src/avaliar.py` | Roda a avaliação (com grafo × sem grafo) e grava `avaliacao/resultados.json`; se a cota acabar, a próxima execução continua de onde parou |
 | `python src/avaliar.py 3` | Avalia só as próximas 3 perguntas que faltam |
@@ -207,6 +208,7 @@ Os resultados aparecem na aba **Avaliação** da interface.
 
 ```
 app.py                     interface Streamlit (perguntar, explorar o grafo, avaliação)
+Cinefilo_GraphRAG.ipynb    notebook da apresentação, com as saídas salvas
 src/
   coletar_dados.py         coleta no Wikidata e no IMDb → dados/base.json
   carregar.py              carga no Memgraph + regras de inferência + conferência
