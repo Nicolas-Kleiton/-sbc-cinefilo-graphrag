@@ -7,7 +7,6 @@ import sys
 from pathlib import Path
 
 import streamlit as st
-import streamlit.components.v1 as components
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 import assistente  # noqa: E402
@@ -27,6 +26,19 @@ EXEMPLOS = [
 ]
 
 st.set_page_config(page_title="Cinéfilo · GraphRAG", page_icon="🎬", layout="wide")
+
+
+def mostrar_html(html, altura):
+    """Mostra o grafo interativo. Usa st.iframe (Streamlit novo) ou components.html (antigo).
+
+    O HTML é gerado pelo nosso código a partir dos dados do grafo (com os textos escapados
+    em visualizacao.py), nunca a partir do texto escrito pelo LLM.
+    """
+    if hasattr(st, "iframe"):
+        st.iframe(html, height=altura)
+    else:
+        import streamlit.components.v1 as components
+        components.html(html, height=altura)
 
 
 @st.cache_data(ttl=60)
@@ -60,7 +72,7 @@ with st.sidebar:
     st.divider()
     st.markdown("**Perguntas de exemplo**")
     for exemplo in EXEMPLOS:
-        if st.button(exemplo, use_container_width=True):
+        if st.button(exemplo, width="stretch"):
             st.session_state.pergunta_pendente = exemplo
     if st.button("Limpar conversa", type="secondary"):
         st.session_state.conversa = []
@@ -72,7 +84,7 @@ def mostrar_raciocinio(saida):
     if saida.get("evidencias"):
         st.markdown("**Trecho do grafo que sustenta a resposta**")
         st.markdown(visualizacao.legenda_html(), unsafe_allow_html=True)
-        components.html(visualizacao.html_do_grafo(saida["evidencias"]), height=500)
+        mostrar_html(visualizacao.html_do_grafo(saida["evidencias"]), altura=500)
         with st.expander(f"Fatos usados ({len(saida['evidencias'])})"):
             for e in saida["evidencias"][:80]:
                 st.markdown(f"- {visualizacao.texto_da_evidencia(e)}")
@@ -148,7 +160,7 @@ with aba_explorar:
             c1, c2 = st.columns([3, 2])
             with c1:
                 st.markdown(visualizacao.legenda_html(), unsafe_allow_html=True)
-                components.html(visualizacao.html_do_grafo(resultado["evidencias"], altura=560), height=580)
+                mostrar_html(visualizacao.html_do_grafo(resultado["evidencias"], altura=560), altura=580)
             with c2:
                 st.json(resultado["dados"], expanded=True)
 
@@ -169,7 +181,7 @@ with aba_avaliacao:
                        "com grafo": f"{r['com_grafo']['acerto']:.0%}",
                        "sem grafo": f"{r['sem_grafo']['acerto']:.0%}",
                        "esperado": ", ".join(map(str, r["gabarito"]))[:120]}
-                      for r in dados["resultados"]], use_container_width=True)
+                      for r in dados["resultados"]], width="stretch")
         escolha = st.selectbox("Ver respostas", [r["pergunta"] for r in dados["resultados"]])
         r = next(r for r in dados["resultados"] if r["pergunta"] == escolha)
         c1, c2 = st.columns(2)

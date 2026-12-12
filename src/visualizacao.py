@@ -1,4 +1,6 @@
 """Desenho interativo das evidências (o trecho do grafo usado na resposta)."""
+from html import escape
+
 from pyvis.network import Network
 
 CORES = {"Filme": "#E4572E", "Pessoa": "#2E86AB", "Genero": "#76B041", "Tema": "#9B5DE5",
@@ -22,7 +24,10 @@ def html_do_grafo(evidencias, altura=480, maximo=120):
         for no in (e["de"], e["para"]):
             if no["id"] not in vistos:
                 vistos.add(no["id"])
-                rede.add_node(no["id"], label=no["nome"], title=f"{no['rotulo']}: {no['nome']}",
+                # O rótulo é desenhado como texto puro; já a dica (title) vira HTML no
+                # navegador, por isso o nome é escapado só nela
+                rede.add_node(no["id"], label=str(no["nome"]),
+                              title=f"{no['rotulo']}: {escape(str(no['nome']))}",
                               color=CORES.get(no["rotulo"], "#999999"),
                               shape="box" if no["rotulo"] == "Filme" else "dot", size=18)
         rotulo = ROTULOS_ARESTA.get(e["tipo"], e["tipo"].lower())
