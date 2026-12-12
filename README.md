@@ -15,7 +15,9 @@ Na demonstração, a mesma pergunta pode ser feita ao mesmo LLM **sem** o grafo,
 Pré-requisitos: **Python 3.10+** e **Docker Desktop** (para o Memgraph).
 
 ```bash
-# 1. Dependências
+# 1. Dependências, num ambiente virtual (evita conflito com outros projetos)
+python -m venv .venv
+.venv\Scripts\activate          # no Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 
 # 2. Chave do Gemini (gratuita em https://aistudio.google.com/apikey)
@@ -225,6 +227,10 @@ docker-compose.yml         Memgraph 3.14 + Memgraph Lab
 
 - A base cobre 116 filmes e, de cada um, os 8 atores mais conhecidos. O que não está na base,
   o sistema diz que não sabe.
+- Os filmes brasileiros quase não têm equipe em comum com os internacionais. Por isso a
+  ferramenta `conexao` às vezes não encontra ligação (por exemplo, entre Cidade de Deus e
+  Interestelar), e as recomendações a partir de um filme brasileiro tendem a trazer outros
+  brasileiros.
 - Os dados do Wikidata são colaborativos e podem ter lacunas (por exemplo, alguns filmes
   brasileiros não têm trilha sonora registrada).
 - As influências do Wikidata são esparsas e às vezes curiosas (atores influenciando atores);
