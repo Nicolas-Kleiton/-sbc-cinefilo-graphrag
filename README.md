@@ -167,9 +167,9 @@ O grafo não só guarda fatos: ele deriva conhecimento novo.
 | | Quantidade |
 |---|---|
 | Filmes | 116 (23 brasileiros) |
-| Pessoas | 861 |
+| Pessoas | 862 |
 | Gêneros / temas / produtoras / prêmios | 109 / 264 / 98 / 43 |
-| Relacionamentos | cerca de 3.000 |
+| Relacionamentos | 3.171 |
 
 A seleção de filmes (`dados/selecao_filmes.csv`) amplia os 17 filmes do Mini-Projeto 4 com
 filmografias completas de alguns diretores (Nolan, Villeneuve, Kubrick, Bong Joon-ho, Kleber
