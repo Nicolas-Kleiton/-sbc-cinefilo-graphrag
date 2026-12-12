@@ -89,6 +89,11 @@ def aresta_para_evidencia(rel):
     return evidencia
 
 
+def texto_do_passo(de, tipo, para):
+    """Um passo de caminho no sentido da aresta: 'Stanley Kubrick —INFLUENCIOU→ Christopher Nolan'."""
+    return f"{de} —{tipo}→ {para}"
+
+
 def converter(valor, evidencias):
     """Converte o resultado do driver em JSON simples e recolhe as arestas encontradas."""
     if isinstance(valor, Node):
@@ -98,10 +103,16 @@ def converter(valor, evidencias):
         return {"_tipo": valor.type, "_de": dict(valor.start_node).get("id"),
                 "_para": dict(valor.end_node).get("id"), **dict(valor)}
     if isinstance(valor, Path):
+        # Um caminho percorrido sem direção pode passar por uma aresta "de trás para a
+        # frente". Cada passo é escrito no sentido real da aresta (de quem sai para onde
+        # chega), para não inverter fatos como "Kubrick influenciou Nolan".
+        passos = []
         for rel in valor.relationships:
             evidencias.append(aresta_para_evidencia(rel))
+            passos.append(texto_do_passo(nome_de(dict(rel.start_node)), rel.type, nome_de(dict(rel.end_node))))
         return {"caminho": [resumo_no(n) for n in valor.nodes],
-                "relacoes": [r.type for r in valor.relationships]}
+                "relacoes": [r.type for r in valor.relationships],
+                "passos": passos}
     if isinstance(valor, list):
         return [converter(v, evidencias) for v in valor]
     if isinstance(valor, dict):

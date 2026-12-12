@@ -129,8 +129,9 @@ def inferir():
        em pelo menos dois filmes da base ganham a aresta PARCERIA_RECORRENTE, com o
        número de filmes e os títulos. É o que permite perguntar por "colaboradores
        frequentes" sem que alguém tenha anotado isso à mão.
-    R3 (gênero herdado) e R4 (influência indireta) não são gravadas: ficam nas
-       consultas, que percorrem SUBGENERO_DE e INFLUENCIOU em mais de um passo.
+    R3 (gênero herdado) e R4 (ligação por influência: direta, em cadeia ou em comum)
+       não são gravadas: ficam nas consultas, que percorrem SUBGENERO_DE e INFLUENCIOU
+       em mais de um passo.
     """
     for relacao, papel in PAPEIS.items():
         grafo.executar(f"MATCH (:Filme)-[:{relacao}]->(p:Pessoa) SET p:{papel}")

@@ -258,7 +258,7 @@ def recomendar(gostei, max_duracao=None, genero=None, ano_min=None, ano_max=None
 
     total = grafo.executar("MATCH (f:Filme) RETURN count(f) AS n")[0]["n"]
     pontos = defaultdict(float)
-    motivos = defaultdict(list)
+    motivos = defaultdict(dict)  # filme -> {chave do motivo: motivo}; ver _anotar_motivo
     evidencias = defaultdict(list)
     info = {}
 
@@ -281,13 +281,18 @@ def recomendar(gostei, max_duracao=None, genero=None, ano_min=None, ano_max=None
             raridade = math.log((total + 1) / (l["frequencia"] + 1)) / math.log(total + 1)
             peso *= 0.3 + 0.7 * raridade
         pontos[cid] += peso
-        motivos[cid].append(f"{MOTIVOS[l['tipo']]}: {l['xnome']} (como em {l['stitulo']})")
+        _anotar_motivo(motivos[cid], (l["tipo"], l["xid"]), f"{MOTIVOS[l['tipo']]}: {l['xnome']}",
+                       "como em {}", l["stitulo"], peso)
         rotulo = next((r for r in ("Pessoa", "Genero", "Tema", "Estudio") if r in l["xrotulos"]), "?")
         x = _no(l["xid"], l["xnome"], rotulo)
         evidencias[cid] += [_evidencia(_no(l["sid"], l["stitulo"], "Filme"), l["tipo"], x),
                             _evidencia(_no(cid, l["ctitulo"], "Filme"), l["tipo"], x)]
 
-    # Regra 8: diretores ligados por influência (direta ou em dois passos)
+    # Regra 8 (R4, ligação por influência): o diretor do filme de partida e o do candidato
+    # estão a até dois passos de INFLUENCIOU, em qualquer sentido. Isso cobre a influência
+    # direta (Kubrick -> Nolan), a cadeia (A -> B -> C) e a influência em comum (Kubrick
+    # influenciou Nolan e também Cuarón). O motivo descreve as arestas reais, com o sentido certo.
+    arestas_entre = {}
     for l in grafo.executar("""
         MATCH (s:Filme)-[:DIRIGIDO_POR]->(d1:Pessoa)-[:INFLUENCIOU *1..2]-(d2:Pessoa)<-[:DIRIGIDO_POR]-(c:Filme)
         WHERE s.id IN $sementes AND NOT c.id IN $sementes AND d1 <> d2
@@ -298,22 +303,25 @@ def recomendar(gostei, max_duracao=None, genero=None, ano_min=None, ano_max=None
         cid = l["cid"]
         info.setdefault(cid, {"id": cid, "titulo": l["ctitulo"], "ano": l["ano"],
                               "duracao": l["duracao"], "nota_imdb": l["nota"], "paises": l["paises"] or []})
-        motivo = f"influência entre diretores: {l['d1nome']} e {l['d2nome']} (diretor de {l['stitulo']})"
-        if motivo not in motivos[cid]:
+        par = (l["d1id"], l["d2id"])
+        if par not in arestas_entre:
+            arestas_entre[par] = [(e["de"], e["denome"], e["para"], e["paranome"]) for e in grafo.executar("""
+                MATCH p = (a:Pessoa {id: $a})-[:INFLUENCIOU *1..2]-(b:Pessoa {id: $b})
+                UNWIND relationships(p) AS r
+                RETURN DISTINCT startNode(r).id AS de, startNode(r).nome AS denome,
+                       endNode(r).id AS para, endNode(r).nome AS paranome
+                ORDER BY denome, paranome""", {"a": par[0], "b": par[1]})]
+        arestas = arestas_entre[par]
+        chave = ("INFLUENCIA", l["d1id"], l["d2id"])
+        if l["stitulo"] not in motivos[cid].get(chave, {}).get("partidas", []):
             pontos[cid] += PESOS["INFLUENCIA"]
-            motivos[cid].append(motivo)
+        _anotar_motivo(motivos[cid], chave, texto_influencia([(de, para) for _, de, _, para in arestas]),
+                       l["d1nome"] + " dirigiu {}", l["stitulo"], PESOS["INFLUENCIA"])
         s, c = _no(l["sid"], l["stitulo"], "Filme"), _no(cid, l["ctitulo"], "Filme")
         d1, d2 = _no(l["d1id"], l["d1nome"], "Pessoa"), _no(l["d2id"], l["d2nome"], "Pessoa")
         evidencias[cid] += [_evidencia(s, "DIRIGIDO_POR", d1), _evidencia(c, "DIRIGIDO_POR", d2)]
-        for e in grafo.executar("""
-            MATCH (a:Pessoa {id: $a})-[:INFLUENCIOU *1..2]-(b:Pessoa {id: $b})
-            MATCH p = (a)-[:INFLUENCIOU *1..2]-(b)
-            UNWIND relationships(p) AS r
-            RETURN DISTINCT startNode(r).id AS de, startNode(r).nome AS denome,
-                   endNode(r).id AS para, endNode(r).nome AS paranome""",
-                                {"a": l["d1id"], "b": l["d2id"]}):
-            evidencias[cid].append(_evidencia(_no(e["de"], e["denome"], "Pessoa"), "INFLUENCIOU",
-                                              _no(e["para"], e["paranome"], "Pessoa")))
+        evidencias[cid] += [_evidencia(_no(de, denome, "Pessoa"), "INFLUENCIOU", _no(para, paranome, "Pessoa"))
+                            for de, denome, para, paranome in arestas]
 
     # Regra 9: continuações e filmes anteriores da mesma série
     for l in grafo.executar("""
@@ -328,7 +336,7 @@ def recomendar(gostei, max_duracao=None, genero=None, ano_min=None, ano_max=None
         info.setdefault(cid, {"id": cid, "titulo": l["ctitulo"], "ano": l["ano"],
                               "duracao": l["duracao"], "nota_imdb": l["nota"], "paises": l["paises"] or []})
         pontos[cid] += PESOS["SEQUENCIA"]
-        motivos[cid].append(f"mesma série de {l['stitulo']}")
+        _anotar_motivo(motivos[cid], ("SEQUENCIA",), "mesma série", "de {}", l["stitulo"], PESOS["SEQUENCIA"])
         evidencias[cid].append(_evidencia(_no(l["aid"], l["atitulo"], "Filme"), "SEQUENCIA_DE",
                                           _no(l["bid"], l["btitulo"], "Filme")))
 
@@ -355,10 +363,9 @@ def recomendar(gostei, max_duracao=None, genero=None, ano_min=None, ano_max=None
     escolhidos = _diversificar(candidatos, max(1, min(int(limite or 5), 10)))
     recomendacoes, todas_evidencias = [], []
     for c in escolhidos:
-        principais = sorted(set(motivos[c["id"]]), key=lambda m: -_peso_do_motivo(m))
         recomendacoes.append({**{k: v for k, v in c.items() if k != "paises"},
                               "pontuacao": round(pontos[c["id"]], 2),
-                              "motivos": principais[:6]})
+                              "motivos": textos_dos_motivos(motivos[c["id"]])[:6]})
         todas_evidencias += evidencias[c["id"]]
     return _resultado({"filmes_de_partida": sementes, "nao_encontrados": nao_achados,
                        "recomendacoes": recomendacoes,
@@ -393,11 +400,41 @@ def _diversificar(candidatos, limite):
     return escolhidos + reserva[:limite - len(escolhidos)]
 
 
-def _peso_do_motivo(motivo):
-    for tipo, texto in MOTIVOS.items():
-        if motivo.startswith(texto):
-            return PESOS[tipo]
-    return PESOS["INFLUENCIA"] if motivo.startswith("influência") else PESOS["SEQUENCIA"]
+def _juntar(nomes):
+    """['A'] -> 'A'; ['A', 'B', 'C'] -> 'A, B e C'."""
+    nomes = list(nomes)
+    return nomes[0] if len(nomes) == 1 else ", ".join(nomes[:-1]) + " e " + nomes[-1]
+
+
+def _anotar_motivo(motivos, chave, texto, sufixo, partida, peso):
+    """Registra um motivo uma vez só, juntando os filmes de partida em que ele aparece.
+
+    Assim "mesmo diretor: Nolan (como em Interestelar)" e "(como em A Origem)" viram um
+    único motivo: "mesmo diretor: Nolan (como em Interestelar e A Origem)".
+    """
+    m = motivos.setdefault(chave, {"texto": texto, "sufixo": sufixo, "partidas": [], "peso": 0.0})
+    if partida not in m["partidas"]:
+        m["partidas"].append(partida)
+    m["peso"] = max(m["peso"], peso)
+
+
+def textos_dos_motivos(motivos):
+    """Os motivos em texto, do mais forte para o mais fraco."""
+    ordenados = sorted(motivos.values(), key=lambda m: -m["peso"])
+    return [f"{m['texto']} ({m['sufixo'].format(_juntar(sorted(m['partidas'])))})" for m in ordenados]
+
+
+def texto_influencia(arestas):
+    """Descreve as arestas INFLUENCIOU no sentido certo, agrupando por quem influenciou.
+
+    [('Kubrick', 'Nolan'), ('Kubrick', 'Cuarón')] -> 'influência: Kubrick influenciou Nolan e Cuarón'
+    """
+    por_autor = {}
+    for de, para in arestas:
+        por_autor.setdefault(de, [])
+        if para not in por_autor[de]:
+            por_autor[de].append(para)
+    return "influência: " + "; ".join(f"{de} influenciou {_juntar(paras)}" for de, paras in por_autor.items())
 
 
 # --------------------------------------------------------------------------- caminhos
@@ -421,10 +458,13 @@ def conexao(origem, destino):
     if not linhas:
         return _resultado({"erro": "Não há ligação entre os dois na base (até 8 passos)."})
     caminho = linhas[0]["p"]
-    passos = [f"{caminho['caminho'][i]['nome']} —{caminho['relacoes'][i]}— {caminho['caminho'][i + 1]['nome']}"
-              for i in range(len(caminho["relacoes"]))]
+    # Cada passo vem no sentido real da aresta (grafo.converter): o caminho é percorrido
+    # sem direção, mas "Nolan —INFLUENCIOU— Kubrick" inverteria quem influenciou quem.
+    passos = caminho["passos"]
     return _resultado({"de": caminho["caminho"][0]["nome"], "ate": caminho["caminho"][-1]["nome"],
-                       "numero_de_passos": len(passos), "passos": passos}, evidencias)
+                       "numero_de_passos": len(passos), "passos": passos,
+                       "como_ler": "cada passo está no sentido da aresta: 'A —INFLUENCIOU→ B' quer dizer "
+                                   "que A influenciou B"}, evidencias)
 
 
 # --------------------------------------------------------------------------- Cypher livre

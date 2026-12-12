@@ -100,7 +100,7 @@ que o sistema mostra ao usuário:
 | mesma série (continuação ou filme anterior) | 2,5 |
 | mesmo roteirista | 2,0 |
 | mesmo tema (ex.: inteligência artificial) | 2,0 × raridade |
-| diretores ligados por influência (direta ou em dois passos) | 2,0 |
+| diretores ligados por influência (direta ou em comum, até dois passos) | 2,0 |
 | mesmo ator ou atriz | 1,5 |
 | mesmo compositor | 1,0 |
 | mesmo gênero | 1,0 × raridade |
@@ -155,8 +155,12 @@ O grafo não só guarda fatos: ele deriva conhecimento novo.
   menos dois filmes ganham a aresta `PARCERIA_RECORRENTE` (ex.: Christopher Nolan e Hans Zimmer).
 - **R3, gênero herdado:** um filme de um subgênero também conta para o gênero acima dele,
   percorrendo `SUBGENERO_DE` na consulta (usado no filtro de gênero da recomendação).
-- **R4, influência indireta:** se A influenciou B e B influenciou C, A e C estão ligados;
-  a recomendação usa influências de até dois passos.
+- **R4, ligação por influência:** dois diretores estão ligados se um influenciou o outro ou se
+  estão a dois passos de `INFLUENCIOU`, em qualquer sentido: uma cadeia (A → B → C) ou uma
+  influência em comum (Kubrick influenciou Nolan e também Cuarón, então Nolan e Cuarón estão
+  ligados). Na base atual, as ligações em dois passos entre diretores são todas do segundo tipo.
+  A recomendação usa essa regra, e o motivo mostra as arestas no sentido real
+  ("influência: Stanley Kubrick influenciou Christopher Nolan e Alfonso Cuarón").
 
 ### A base
 
