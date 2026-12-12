@@ -1,0 +1,1933 @@
+{
+ "Gostei de Interestelar e de A Origem, mas quero algo com menos de 2 horas. O que vejo?": {
+  "quando": "12/12/2026 00:13",
+  "saida": {
+   "resposta": "Com base em **Interestelar** e **A Origem**, aqui estão 5 recomendações com menos de 2 horas de duração:\n\n1. **Dunkirk** (2017) — *106 min* (Nota IMDb: 7.8)\n   * **Por quê:** Também foi escrito e dirigido por **Christopher Nolan**, possui trilha sonora de **Hans Zimmer** e conta com atores de *A Origem* e *Interestelar*, como **Michael Caine**, **Cillian Murphy** e **Tom Hardy**.\n   * **Caminho:** *Dunkirk* → dirigido por → Christopher Nolan (diretor de *A Origem* e *Interestelar*) | trilha sonora de → Hans Zimmer.\n\n2. **Amnésia** (2000) — *113 min* (Nota IMDb: 8.4)\n   * **Por quê:** Obra do início da carreira de **Christopher Nolan**, compartilhando o estilo de suspense, drama e mistério com narrativas não lineares.\n   * **Caminho:** *Amnésia* → dirigido por → Christopher Nolan.\n\n3. **Filhos da Esperança** (2006) — *106 min* (Nota IMDb: 7.9)\n   * **Por quê:** Uma ficção científica distópica acelerada que conta com **Michael Caine** no elenco e é dirigida por Alfonso Cuarón (diretor influenciado por Stanley Kubrick, assim como Nolan).\n   * **Caminho:** *Filhos da Esperança* → tem no elenco → Michael Caine | do gênero → Ficção científica.\n\n4. **Gravidade** (2013) — *91 min* (Nota IMDb: 7.6)\n   * **Por quê:** Um suspense espacial conciso e tenso focado em ficção científica, produzido pela Warner Bros. e dirigido por Alfonso Cuarón.\n   * **Caminho:** *Gravidade* → do gênero → Ficção científica / Suspense.\n\n5. **Nós** (2019) — *116 min* (Nota IMDb: 6.8)\n   * **Por quê:** Suspense com elementos de ficção científica dirigido por Jordan Peele, cineasta que compartilha influências de Stanley Kubrick com Christopher Nolan.\n   * **Caminho:** *Nós* → do gênero → Ficção científica / Suspense.",
+   "passos": [
+    {
+     "ferramenta": "recomendar",
+     "argumentos": {
+      "gostei": [
+       "Interestelar",
+       "A Origem"
+      ],
+      "max_duracao": 120
+     },
+     "resultado": {
+      "filmes_de_partida": [
+       "Q13417189",
+       "Q25188"
+      ],
+      "nao_encontrados": [],
+      "recomendacoes": [
+       {
+        "id": "Q21935651",
+        "titulo": "Dunkirk",
+        "ano": 2017,
+        "duracao": 106,
+        "nota_imdb": 7.8,
+        "pontuacao": 19.88,
+        "motivos": [
+         "mesmo diretor: Christopher Nolan (como em A Origem e Interestelar)",
+         "mesmo roteirista: Christopher Nolan (como em A Origem e Interestelar)",
+         "mesmo ator ou atriz: Cillian Murphy (como em A Origem)",
+         "mesmo ator ou atriz: Michael Caine (como em A Origem e Interestelar)",
+         "mesmo ator ou atriz: Tom Hardy (como em A Origem)",
+         "mesmo compositor: Hans Zimmer (como em A Origem e Interestelar)"
+        ]
+       },
+       {
+        "id": "Q190525",
+        "titulo": "Amnésia",
+        "ano": 2000,
+        "duracao": 113,
+        "nota_imdb": 8.4,
+        "pontuacao": 12.11,
+        "motivos": [
+         "mesmo diretor: Christopher Nolan (como em A Origem e Interestelar)",
+         "mesmo roteirista: Christopher Nolan (como em A Origem e Interestelar)",
+         "mesmo gênero: Mistério (como em A Origem)",
+         "mesmo gênero: Suspense (como em A Origem e Interestelar)",
+         "mesmo gênero: Drama (como em A Origem e Interestelar)"
+        ]
+       },
+       {
+        "id": "Q221090",
+        "titulo": "Filhos da Esperança",
+        "ano": 2006,
+        "duracao": 106,
+        "nota_imdb": 7.9,
+        "pontuacao": 11.19,
+        "motivos": [
+         "influência: Stanley Kubrick influenciou Alfonso Cuarón e Christopher Nolan (Christopher Nolan dirigiu A Origem e Interestelar)",
+         "mesmo ator ou atriz: Michael Caine (como em A Origem e Interestelar)",
+         "mesmo gênero: Distopia (como em Interestelar)",
+         "mesmo gênero: Aventura (como em A Origem e Interestelar)",
+         "mesmo gênero: Ficção científica (como em A Origem e Interestelar)",
+         "mesmo gênero: Suspense (como em A Origem e Interestelar)"
+        ]
+       },
+       {
+        "id": "Q2579784",
+        "titulo": "Gravidade",
+        "ano": 2013,
+        "duracao": 91,
+        "nota_imdb": 7.6,
+        "pontuacao": 7.04,
+        "motivos": [
+         "influência: Stanley Kubrick influenciou Alfonso Cuarón e Christopher Nolan (Christopher Nolan dirigiu A Origem e Interestelar)",
+         "mesmo gênero: Ficção científica (como em A Origem e Interestelar)",
+         "mesmo gênero: Suspense (como em A Origem e Interestelar)",
+         "mesmo gênero: Drama (como em A Origem e Interestelar)",
+         "mesma produtora: Warner Bros. (como em A Origem e Interestelar)"
+        ]
+       },
+       {
+        "id": "Q56000996",
+        "titulo": "Nós",
+        "ano": 2019,
+        "duracao": 116,
+        "nota_imdb": 6.8,
+        "pontuacao": 6.34,
+        "motivos": [
+         "influência: Stanley Kubrick influenciou Christopher Nolan e Jordan Peele (Christopher Nolan dirigiu A Origem e Interestelar)",
+         "mesmo gênero: Ação (como em A Origem)",
+         "mesmo gênero: Ficção científica (como em A Origem e Interestelar)",
+         "mesmo gênero: Suspense (como em A Origem e Interestelar)"
+        ]
+       }
+      ],
+      "regras": "pontuação = soma dos pesos dos motivos; atributos comuns pesam menos"
+     }
+    }
+   ],
+   "evidencias": [
+    {
+     "de": {
+      "id": "Q25188",
+      "nome": "A Origem",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q130232",
+      "nome": "Drama",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q21935651",
+      "nome": "Dunkirk",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q130232",
+      "nome": "Drama",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q25188",
+      "nome": "A Origem",
+      "rotulo": "Filme"
+     },
+     "tipo": "PRODUZIDO_POR",
+     "para": {
+      "id": "Q984047",
+      "nome": "Syncopy Films",
+      "rotulo": "Estudio"
+     }
+    },
+    {
+     "de": {
+      "id": "Q21935651",
+      "nome": "Dunkirk",
+      "rotulo": "Filme"
+     },
+     "tipo": "PRODUZIDO_POR",
+     "para": {
+      "id": "Q984047",
+      "nome": "Syncopy Films",
+      "rotulo": "Estudio"
+     }
+    },
+    {
+     "de": {
+      "id": "Q25188",
+      "nome": "A Origem",
+      "rotulo": "Filme"
+     },
+     "tipo": "TRILHA_SONORA_DE",
+     "para": {
+      "id": "Q76364",
+      "nome": "Hans Zimmer",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q21935651",
+      "nome": "Dunkirk",
+      "rotulo": "Filme"
+     },
+     "tipo": "TRILHA_SONORA_DE",
+     "para": {
+      "id": "Q76364",
+      "nome": "Hans Zimmer",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q13417189",
+      "nome": "Interestelar",
+      "rotulo": "Filme"
+     },
+     "tipo": "PRODUZIDO_POR",
+     "para": {
+      "id": "Q126399",
+      "nome": "Warner Bros.",
+      "rotulo": "Estudio"
+     }
+    },
+    {
+     "de": {
+      "id": "Q21935651",
+      "nome": "Dunkirk",
+      "rotulo": "Filme"
+     },
+     "tipo": "PRODUZIDO_POR",
+     "para": {
+      "id": "Q126399",
+      "nome": "Warner Bros.",
+      "rotulo": "Estudio"
+     }
+    },
+    {
+     "de": {
+      "id": "Q25188",
+      "nome": "A Origem",
+      "rotulo": "Filme"
+     },
+     "tipo": "PRODUZIDO_POR",
+     "para": {
+      "id": "Q126399",
+      "nome": "Warner Bros.",
+      "rotulo": "Estudio"
+     }
+    },
+    {
+     "de": {
+      "id": "Q25188",
+      "nome": "A Origem",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q25191",
+      "nome": "Christopher Nolan",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q21935651",
+      "nome": "Dunkirk",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q25191",
+      "nome": "Christopher Nolan",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q13417189",
+      "nome": "Interestelar",
+      "rotulo": "Filme"
+     },
+     "tipo": "PRODUZIDO_POR",
+     "para": {
+      "id": "Q984047",
+      "nome": "Syncopy Films",
+      "rotulo": "Estudio"
+     }
+    },
+    {
+     "de": {
+      "id": "Q25188",
+      "nome": "A Origem",
+      "rotulo": "Filme"
+     },
+     "tipo": "TEM_NO_ELENCO",
+     "para": {
+      "id": "Q202589",
+      "nome": "Cillian Murphy",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q21935651",
+      "nome": "Dunkirk",
+      "rotulo": "Filme"
+     },
+     "tipo": "TEM_NO_ELENCO",
+     "para": {
+      "id": "Q202589",
+      "nome": "Cillian Murphy",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q13417189",
+      "nome": "Interestelar",
+      "rotulo": "Filme"
+     },
+     "tipo": "TEM_NO_ELENCO",
+     "para": {
+      "id": "Q123351",
+      "nome": "Michael Caine",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q21935651",
+      "nome": "Dunkirk",
+      "rotulo": "Filme"
+     },
+     "tipo": "TEM_NO_ELENCO",
+     "para": {
+      "id": "Q123351",
+      "nome": "Michael Caine",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q25188",
+      "nome": "A Origem",
+      "rotulo": "Filme"
+     },
+     "tipo": "TEM_NO_ELENCO",
+     "para": {
+      "id": "Q208026",
+      "nome": "Tom Hardy",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q21935651",
+      "nome": "Dunkirk",
+      "rotulo": "Filme"
+     },
+     "tipo": "TEM_NO_ELENCO",
+     "para": {
+      "id": "Q208026",
+      "nome": "Tom Hardy",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q25188",
+      "nome": "A Origem",
+      "rotulo": "Filme"
+     },
+     "tipo": "ROTEIRIZADO_POR",
+     "para": {
+      "id": "Q25191",
+      "nome": "Christopher Nolan",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q21935651",
+      "nome": "Dunkirk",
+      "rotulo": "Filme"
+     },
+     "tipo": "ROTEIRIZADO_POR",
+     "para": {
+      "id": "Q25191",
+      "nome": "Christopher Nolan",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q13417189",
+      "nome": "Interestelar",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q25191",
+      "nome": "Christopher Nolan",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q13417189",
+      "nome": "Interestelar",
+      "rotulo": "Filme"
+     },
+     "tipo": "ROTEIRIZADO_POR",
+     "para": {
+      "id": "Q25191",
+      "nome": "Christopher Nolan",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q13417189",
+      "nome": "Interestelar",
+      "rotulo": "Filme"
+     },
+     "tipo": "TRILHA_SONORA_DE",
+     "para": {
+      "id": "Q76364",
+      "nome": "Hans Zimmer",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q13417189",
+      "nome": "Interestelar",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q130232",
+      "nome": "Drama",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q25188",
+      "nome": "A Origem",
+      "rotulo": "Filme"
+     },
+     "tipo": "TEM_NO_ELENCO",
+     "para": {
+      "id": "Q123351",
+      "nome": "Michael Caine",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q13417189",
+      "nome": "Interestelar",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q11304653",
+      "nome": "Suspense",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q190525",
+      "nome": "Amnésia",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q11304653",
+      "nome": "Suspense",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q25188",
+      "nome": "A Origem",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q1200678",
+      "nome": "Mistério",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q190525",
+      "nome": "Amnésia",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q1200678",
+      "nome": "Mistério",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q190525",
+      "nome": "Amnésia",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q130232",
+      "nome": "Drama",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q190525",
+      "nome": "Amnésia",
+      "rotulo": "Filme"
+     },
+     "tipo": "ROTEIRIZADO_POR",
+     "para": {
+      "id": "Q25191",
+      "nome": "Christopher Nolan",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q190525",
+      "nome": "Amnésia",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q25191",
+      "nome": "Christopher Nolan",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q25188",
+      "nome": "A Origem",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q11304653",
+      "nome": "Suspense",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q221090",
+      "nome": "Filhos da Esperança",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q11304653",
+      "nome": "Suspense",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q13417189",
+      "nome": "Interestelar",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q319221",
+      "nome": "Aventura",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q221090",
+      "nome": "Filhos da Esperança",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q319221",
+      "nome": "Aventura",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q25188",
+      "nome": "A Origem",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q319221",
+      "nome": "Aventura",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q25188",
+      "nome": "A Origem",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q471839",
+      "nome": "Ficção científica",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q221090",
+      "nome": "Filhos da Esperança",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q471839",
+      "nome": "Ficção científica",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q13417189",
+      "nome": "Interestelar",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q20443008",
+      "nome": "Distopia",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q221090",
+      "nome": "Filhos da Esperança",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q20443008",
+      "nome": "Distopia",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q13417189",
+      "nome": "Interestelar",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q471839",
+      "nome": "Ficção científica",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q221090",
+      "nome": "Filhos da Esperança",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q130232",
+      "nome": "Drama",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q221090",
+      "nome": "Filhos da Esperança",
+      "rotulo": "Filme"
+     },
+     "tipo": "TEM_NO_ELENCO",
+     "para": {
+      "id": "Q123351",
+      "nome": "Michael Caine",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q221090",
+      "nome": "Filhos da Esperança",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q28028",
+      "nome": "Alfonso Cuarón",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q2001",
+      "nome": "Stanley Kubrick",
+      "rotulo": "Pessoa"
+     },
+     "tipo": "INFLUENCIOU",
+     "para": {
+      "id": "Q28028",
+      "nome": "Alfonso Cuarón",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q2001",
+      "nome": "Stanley Kubrick",
+      "rotulo": "Pessoa"
+     },
+     "tipo": "INFLUENCIOU",
+     "para": {
+      "id": "Q25191",
+      "nome": "Christopher Nolan",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q2579784",
+      "nome": "Gravidade",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q11304653",
+      "nome": "Suspense",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q2579784",
+      "nome": "Gravidade",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q471839",
+      "nome": "Ficção científica",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q2579784",
+      "nome": "Gravidade",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q130232",
+      "nome": "Drama",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q2579784",
+      "nome": "Gravidade",
+      "rotulo": "Filme"
+     },
+     "tipo": "PRODUZIDO_POR",
+     "para": {
+      "id": "Q126399",
+      "nome": "Warner Bros.",
+      "rotulo": "Estudio"
+     }
+    },
+    {
+     "de": {
+      "id": "Q2579784",
+      "nome": "Gravidade",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q28028",
+      "nome": "Alfonso Cuarón",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q56000996",
+      "nome": "Nós",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q11304653",
+      "nome": "Suspense",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q56000996",
+      "nome": "Nós",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q471839",
+      "nome": "Ficção científica",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q25188",
+      "nome": "A Origem",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q188473",
+      "nome": "Ação",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q56000996",
+      "nome": "Nós",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q188473",
+      "nome": "Ação",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q56000996",
+      "nome": "Nós",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q3371986",
+      "nome": "Jordan Peele",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q2001",
+      "nome": "Stanley Kubrick",
+      "rotulo": "Pessoa"
+     },
+     "tipo": "INFLUENCIOU",
+     "para": {
+      "id": "Q3371986",
+      "nome": "Jordan Peele",
+      "rotulo": "Pessoa"
+     }
+    }
+   ],
+   "segundos": 7.8
+  }
+ },
+ "Quais atores trabalharam com Christopher Nolan e também com Denis Villeneuve?": {
+  "quando": "12/12/2026 00:13",
+  "saida": {
+   "resposta": "Os seguintes atores trabalharam em filmes dirigidos por **Christopher Nolan** e também por **Denis Villeneuve**:\n\n* **Emily Blunt**\n  * **Com Christopher Nolan:** *Oppenheimer* → dirigido por → Christopher Nolan\n  * **Com Denis Villeneuve:** *Sicario: Terra de Ninguém* → dirigido por → Denis Villeneuve\n\n* **Hugh Jackman**\n  * **Com Christopher Nolan:** *O Grande Truque* → dirigido por → Christopher Nolan\n  * **Com Denis Villeneuve:** *Os Suspeitos* → dirigido por → Denis Villeneuve\n\n* **Timothée Chalamet**\n  * **Com Christopher Nolan:** *Interestelar* → dirigido por → Christopher Nolan\n  * **Com Denis Villeneuve:** *Duna* e *Duna: Parte Dois* → dirigidos por → Denis Villeneuve",
+   "passos": [
+    {
+     "ferramenta": "consultar_cypher",
+     "argumentos": {
+      "cypher": "MATCH p1 = (f1:Filme)-[:DIRIGIDO_POR]->(d1:Pessoa WHERE d1.busca CONTAINS 'christopher nolan')\nMATCH (f1)-[:TEM_NO_ELENCO]->(a:Pessoa)\nMATCH p2 = (f2:Filme)-[:DIRIGIDO_POR]->(d2:Pessoa WHERE d2.busca CONTAINS 'denis villeneuve')\nMATCH (f2)-[:TEM_NO_ELENCO]->(a)\nRETURN DISTINCT a.nome AS ator, f1.titulo AS filme_nolan, f2.titulo AS filme_villeneuve, p1, p2",
+      "objetivo": "Encontrar atores que atuaram em filmes de Christopher Nolan e Denis Villeneuve."
+     },
+     "resultado": {
+      "erro": "Erro ao executar a consulta: {code: Memgraph.ClientError.MemgraphError.MemgraphError} {message: Error on line 1 position 51. The underlying parsing error is mismatched input 'WHERE' expecting {')', '{', '$'}}"
+     }
+    },
+    {
+     "ferramenta": "consultar_cypher",
+     "argumentos": {
+      "cypher": "MATCH p1 = (f1:Filme)-[:DIRIGIDO_POR]->(d1:Pessoa),\n      (f1)-[:TEM_NO_ELENCO]->(a:Pessoa),\n      p2 = (f2:Filme)-[:DIRIGIDO_POR]->(d2:Pessoa),\n      (f2)-[:TEM_NO_ELENCO]->(a)\nWHERE d1.busca CONTAINS 'christopher nolan' AND d2.busca CONTAINS 'denis villeneuve'\nRETURN DISTINCT a.nome AS ator, f1.titulo AS filme_nolan, f2.titulo AS filme_villeneuve, p1, p2",
+      "objetivo": "Encontrar atores que atuaram em filmes de Christopher Nolan e Denis Villeneuve"
+     },
+     "resultado": {
+      "consulta_executada": "MATCH p1 = (f1:Filme)-[:DIRIGIDO_POR]->(d1:Pessoa),\n      (f1)-[:TEM_NO_ELENCO]->(a:Pessoa),\n      p2 = (f2:Filme)-[:DIRIGIDO_POR]->(d2:Pessoa),\n      (f2)-[:TEM_NO_ELENCO]->(a)\nWHERE d1.busca CONTAINS 'christopher nolan' AND d2.busca CONTAINS 'denis villeneuve'\nRETURN DISTINCT a.nome AS ator, f1.titulo AS filme_nolan, f2.titulo AS filme_villeneuve, p1, p2\nLIMIT 50",
+      "linhas": [
+       {
+        "ator": "Emily Blunt",
+        "filme_nolan": "Oppenheimer",
+        "filme_villeneuve": "Sicario: Terra de Ninguém",
+        "p1": {
+         "caminho": [
+          {
+           "id": "Q108839994",
+           "nome": "Oppenheimer",
+           "rotulo": "Filme"
+          },
+          {
+           "id": "Q25191",
+           "nome": "Christopher Nolan",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "DIRIGIDO_POR"
+         ],
+         "passos": [
+          "Oppenheimer —DIRIGIDO_POR→ Christopher Nolan"
+         ]
+        },
+        "p2": {
+         "caminho": [
+          {
+           "id": "Q17337292",
+           "nome": "Sicario: Terra de Ninguém",
+           "rotulo": "Filme"
+          },
+          {
+           "id": "Q548823",
+           "nome": "Denis Villeneuve",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "DIRIGIDO_POR"
+         ],
+         "passos": [
+          "Sicario: Terra de Ninguém —DIRIGIDO_POR→ Denis Villeneuve"
+         ]
+        }
+       },
+       {
+        "ator": "Timothée Chalamet",
+        "filme_nolan": "Interestelar",
+        "filme_villeneuve": "Duna: Parte Dois",
+        "p1": {
+         "caminho": [
+          {
+           "id": "Q13417189",
+           "nome": "Interestelar",
+           "rotulo": "Filme"
+          },
+          {
+           "id": "Q25191",
+           "nome": "Christopher Nolan",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "DIRIGIDO_POR"
+         ],
+         "passos": [
+          "Interestelar —DIRIGIDO_POR→ Christopher Nolan"
+         ]
+        },
+        "p2": {
+         "caminho": [
+          {
+           "id": "Q109228991",
+           "nome": "Duna: Parte Dois",
+           "rotulo": "Filme"
+          },
+          {
+           "id": "Q548823",
+           "nome": "Denis Villeneuve",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "DIRIGIDO_POR"
+         ],
+         "passos": [
+          "Duna: Parte Dois —DIRIGIDO_POR→ Denis Villeneuve"
+         ]
+        }
+       },
+       {
+        "ator": "Timothée Chalamet",
+        "filme_nolan": "Interestelar",
+        "filme_villeneuve": "Duna",
+        "p1": {
+         "caminho": [
+          {
+           "id": "Q13417189",
+           "nome": "Interestelar",
+           "rotulo": "Filme"
+          },
+          {
+           "id": "Q25191",
+           "nome": "Christopher Nolan",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "DIRIGIDO_POR"
+         ],
+         "passos": [
+          "Interestelar —DIRIGIDO_POR→ Christopher Nolan"
+         ]
+        },
+        "p2": {
+         "caminho": [
+          {
+           "id": "Q60834962",
+           "nome": "Duna",
+           "rotulo": "Filme"
+          },
+          {
+           "id": "Q548823",
+           "nome": "Denis Villeneuve",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "DIRIGIDO_POR"
+         ],
+         "passos": [
+          "Duna —DIRIGIDO_POR→ Denis Villeneuve"
+         ]
+        }
+       },
+       {
+        "ator": "Hugh Jackman",
+        "filme_nolan": "O Grande Truque",
+        "filme_villeneuve": "Os Suspeitos",
+        "p1": {
+         "caminho": [
+          {
+           "id": "Q46551",
+           "nome": "O Grande Truque",
+           "rotulo": "Filme"
+          },
+          {
+           "id": "Q25191",
+           "nome": "Christopher Nolan",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "DIRIGIDO_POR"
+         ],
+         "passos": [
+          "O Grande Truque —DIRIGIDO_POR→ Christopher Nolan"
+         ]
+        },
+        "p2": {
+         "caminho": [
+          {
+           "id": "Q3404003",
+           "nome": "Os Suspeitos",
+           "rotulo": "Filme"
+          },
+          {
+           "id": "Q548823",
+           "nome": "Denis Villeneuve",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "DIRIGIDO_POR"
+         ],
+         "passos": [
+          "Os Suspeitos —DIRIGIDO_POR→ Denis Villeneuve"
+         ]
+        }
+       }
+      ],
+      "numero_de_linhas": 4
+     }
+    }
+   ],
+   "evidencias": [
+    {
+     "de": {
+      "id": "Q108839994",
+      "nome": "Oppenheimer",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q25191",
+      "nome": "Christopher Nolan",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q17337292",
+      "nome": "Sicario: Terra de Ninguém",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q548823",
+      "nome": "Denis Villeneuve",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q13417189",
+      "nome": "Interestelar",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q25191",
+      "nome": "Christopher Nolan",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q109228991",
+      "nome": "Duna: Parte Dois",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q548823",
+      "nome": "Denis Villeneuve",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q60834962",
+      "nome": "Duna",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q548823",
+      "nome": "Denis Villeneuve",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q46551",
+      "nome": "O Grande Truque",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q25191",
+      "nome": "Christopher Nolan",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q3404003",
+      "nome": "Os Suspeitos",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q548823",
+      "nome": "Denis Villeneuve",
+      "rotulo": "Pessoa"
+     }
+    }
+   ],
+   "segundos": 7.0
+  }
+ },
+ "Quem influenciou Bong Joon-ho, e que filmes desses diretores estão na base?": {
+  "quando": "12/12/2026 00:13",
+  "saida": {
+   "resposta": "Na base do Cinéfilo, consta que **Bong Joon-ho** foi influenciado pelos seguintes diretores:\n\n---\n\n### 1. **Alfred Hitchcock**\n*(Caminho: Alfred Hitchcock → influenciou → Bong Joon-ho)*\n\n**Filmes na base:**\n* **Psicose** (1960) *(Psicose → dirigido por → Alfred Hitchcock)*\n* **Um Corpo que Cai** (1958) *(Um Corpo que Cai → dirigido por → Alfred Hitchcock)*\n\n---\n\n### 2. **Martin Scorsese**\n*(Caminho: Martin Scorsese → influenciou → Bong Joon-ho)*\n\n**Filmes na base:**\n* **Taxi Driver: Motorista de Táxi** (1976) *(Taxi Driver: Motorista de Táxi → dirigido por → Martin Scorsese)*\n* **Os Bons Companheiros** (1990) *(Os Bons Companheiros → dirigido por → Martin Scorsese)*\n* **Ilha do Medo** (2010) *(Ilha do Medo → dirigido por → Martin Scorsese)*\n* **O Lobo de Wall Street** (2013) *(O Lobo de Wall Street → dirigido por → Martin Scorsese)*\n* **Assassinos da Lua das Flores** (2023) *(Assassinos da Lua das Flores → dirigido por → Martin Scorsese)*",
+   "passos": [
+    {
+     "ferramenta": "consultar_cypher",
+     "argumentos": {
+      "cypher": "MATCH p1 = (inf:Pessoa)-[:INFLUENCIOU]->(b:Pessoa)\nWHERE b.busca CONTAINS 'bong joon'\nOPTIONAL MATCH p2 = (f:Filme)-[:DIRIGIDO_POR]->(inf)\nRETURN b.nome AS bong, inf.nome AS influenciador, f.titulo AS filme, f.ano AS ano, p1, p2",
+      "objetivo": "Encontrar quem influenciou Bong Joon-ho e os filmes dirigidos por esses influenciadores no grafo"
+     },
+     "resultado": {
+      "consulta_executada": "MATCH p1 = (inf:Pessoa)-[:INFLUENCIOU]->(b:Pessoa)\nWHERE b.busca CONTAINS 'bong joon'\nOPTIONAL MATCH p2 = (f:Filme)-[:DIRIGIDO_POR]->(inf)\nRETURN b.nome AS bong, inf.nome AS influenciador, f.titulo AS filme, f.ano AS ano, p1, p2\nLIMIT 50",
+      "linhas": [
+       {
+        "bong": "Bong Joon-ho",
+        "influenciador": "Martin Scorsese",
+        "filme": "O Lobo de Wall Street",
+        "ano": 2013,
+        "p1": {
+         "caminho": [
+          {
+           "id": "Q41148",
+           "nome": "Martin Scorsese",
+           "rotulo": "Pessoa"
+          },
+          {
+           "id": "Q495980",
+           "nome": "Bong Joon-ho",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "INFLUENCIOU"
+         ],
+         "passos": [
+          "Martin Scorsese —INFLUENCIOU→ Bong Joon-ho"
+         ]
+        },
+        "p2": {
+         "caminho": [
+          {
+           "id": "Q1392744",
+           "nome": "O Lobo de Wall Street",
+           "rotulo": "Filme"
+          },
+          {
+           "id": "Q41148",
+           "nome": "Martin Scorsese",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "DIRIGIDO_POR"
+         ],
+         "passos": [
+          "O Lobo de Wall Street —DIRIGIDO_POR→ Martin Scorsese"
+         ]
+        }
+       },
+       {
+        "bong": "Bong Joon-ho",
+        "influenciador": "Martin Scorsese",
+        "filme": "Ilha do Medo",
+        "ano": 2010,
+        "p1": {
+         "caminho": [
+          {
+           "id": "Q41148",
+           "nome": "Martin Scorsese",
+           "rotulo": "Pessoa"
+          },
+          {
+           "id": "Q495980",
+           "nome": "Bong Joon-ho",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "INFLUENCIOU"
+         ],
+         "passos": [
+          "Martin Scorsese —INFLUENCIOU→ Bong Joon-ho"
+         ]
+        },
+        "p2": {
+         "caminho": [
+          {
+           "id": "Q210364",
+           "nome": "Ilha do Medo",
+           "rotulo": "Filme"
+          },
+          {
+           "id": "Q41148",
+           "nome": "Martin Scorsese",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "DIRIGIDO_POR"
+         ],
+         "passos": [
+          "Ilha do Medo —DIRIGIDO_POR→ Martin Scorsese"
+         ]
+        }
+       },
+       {
+        "bong": "Bong Joon-ho",
+        "influenciador": "Martin Scorsese",
+        "filme": "Os Bons Companheiros",
+        "ano": 1990,
+        "p1": {
+         "caminho": [
+          {
+           "id": "Q41148",
+           "nome": "Martin Scorsese",
+           "rotulo": "Pessoa"
+          },
+          {
+           "id": "Q495980",
+           "nome": "Bong Joon-ho",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "INFLUENCIOU"
+         ],
+         "passos": [
+          "Martin Scorsese —INFLUENCIOU→ Bong Joon-ho"
+         ]
+        },
+        "p2": {
+         "caminho": [
+          {
+           "id": "Q42047",
+           "nome": "Os Bons Companheiros",
+           "rotulo": "Filme"
+          },
+          {
+           "id": "Q41148",
+           "nome": "Martin Scorsese",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "DIRIGIDO_POR"
+         ],
+         "passos": [
+          "Os Bons Companheiros —DIRIGIDO_POR→ Martin Scorsese"
+         ]
+        }
+       },
+       {
+        "bong": "Bong Joon-ho",
+        "influenciador": "Martin Scorsese",
+        "filme": "Taxi Driver: Motorista de Táxi",
+        "ano": 1976,
+        "p1": {
+         "caminho": [
+          {
+           "id": "Q41148",
+           "nome": "Martin Scorsese",
+           "rotulo": "Pessoa"
+          },
+          {
+           "id": "Q495980",
+           "nome": "Bong Joon-ho",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "INFLUENCIOU"
+         ],
+         "passos": [
+          "Martin Scorsese —INFLUENCIOU→ Bong Joon-ho"
+         ]
+        },
+        "p2": {
+         "caminho": [
+          {
+           "id": "Q47221",
+           "nome": "Taxi Driver: Motorista de Táxi",
+           "rotulo": "Filme"
+          },
+          {
+           "id": "Q41148",
+           "nome": "Martin Scorsese",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "DIRIGIDO_POR"
+         ],
+         "passos": [
+          "Taxi Driver: Motorista de Táxi —DIRIGIDO_POR→ Martin Scorsese"
+         ]
+        }
+       },
+       {
+        "bong": "Bong Joon-ho",
+        "influenciador": "Martin Scorsese",
+        "filme": "Assassinos da Lua das Flores",
+        "ano": 2023,
+        "p1": {
+         "caminho": [
+          {
+           "id": "Q41148",
+           "nome": "Martin Scorsese",
+           "rotulo": "Pessoa"
+          },
+          {
+           "id": "Q495980",
+           "nome": "Bong Joon-ho",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "INFLUENCIOU"
+         ],
+         "passos": [
+          "Martin Scorsese —INFLUENCIOU→ Bong Joon-ho"
+         ]
+        },
+        "p2": {
+         "caminho": [
+          {
+           "id": "Q66316924",
+           "nome": "Assassinos da Lua das Flores",
+           "rotulo": "Filme"
+          },
+          {
+           "id": "Q41148",
+           "nome": "Martin Scorsese",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "DIRIGIDO_POR"
+         ],
+         "passos": [
+          "Assassinos da Lua das Flores —DIRIGIDO_POR→ Martin Scorsese"
+         ]
+        }
+       },
+       {
+        "bong": "Bong Joon-ho",
+        "influenciador": "Alfred Hitchcock",
+        "filme": "Psicose",
+        "ano": 1960,
+        "p1": {
+         "caminho": [
+          {
+           "id": "Q7374",
+           "nome": "Alfred Hitchcock",
+           "rotulo": "Pessoa"
+          },
+          {
+           "id": "Q495980",
+           "nome": "Bong Joon-ho",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "INFLUENCIOU"
+         ],
+         "passos": [
+          "Alfred Hitchcock —INFLUENCIOU→ Bong Joon-ho"
+         ]
+        },
+        "p2": {
+         "caminho": [
+          {
+           "id": "Q163038",
+           "nome": "Psicose",
+           "rotulo": "Filme"
+          },
+          {
+           "id": "Q7374",
+           "nome": "Alfred Hitchcock",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "DIRIGIDO_POR"
+         ],
+         "passos": [
+          "Psicose —DIRIGIDO_POR→ Alfred Hitchcock"
+         ]
+        }
+       },
+       {
+        "bong": "Bong Joon-ho",
+        "influenciador": "Alfred Hitchcock",
+        "filme": "Um Corpo que Cai",
+        "ano": 1958,
+        "p1": {
+         "caminho": [
+          {
+           "id": "Q7374",
+           "nome": "Alfred Hitchcock",
+           "rotulo": "Pessoa"
+          },
+          {
+           "id": "Q495980",
+           "nome": "Bong Joon-ho",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "INFLUENCIOU"
+         ],
+         "passos": [
+          "Alfred Hitchcock —INFLUENCIOU→ Bong Joon-ho"
+         ]
+        },
+        "p2": {
+         "caminho": [
+          {
+           "id": "Q202548",
+           "nome": "Um Corpo que Cai",
+           "rotulo": "Filme"
+          },
+          {
+           "id": "Q7374",
+           "nome": "Alfred Hitchcock",
+           "rotulo": "Pessoa"
+          }
+         ],
+         "relacoes": [
+          "DIRIGIDO_POR"
+         ],
+         "passos": [
+          "Um Corpo que Cai —DIRIGIDO_POR→ Alfred Hitchcock"
+         ]
+        }
+       }
+      ],
+      "numero_de_linhas": 7
+     }
+    },
+    {
+     "ferramenta": "consultar_cypher",
+     "argumentos": {
+      "cypher": "MATCH (inf:Pessoa)-[:INFLUENCIOU]->(b:Pessoa)\nWHERE b.busca CONTAINS 'bong joon'\nOPTIONAL MATCH (f:Filme)-[:DIRIGIDO_POR]->(inf)\nRETURN inf.nome AS influenciador, collect(DISTINCT f.titulo + ' (' + f.ano + ')') AS filmes",
+      "objetivo": "Obter todos os influenciadores de Bong Joon-ho e a lista de seus filmes dirigidos presentes na base"
+     },
+     "resultado": {
+      "consulta_executada": "MATCH (inf:Pessoa)-[:INFLUENCIOU]->(b:Pessoa)\nWHERE b.busca CONTAINS 'bong joon'\nOPTIONAL MATCH (f:Filme)-[:DIRIGIDO_POR]->(inf)\nRETURN inf.nome AS influenciador, collect(DISTINCT f.titulo + ' (' + f.ano + ')') AS filmes\nLIMIT 50",
+      "linhas": [
+       {
+        "influenciador": "Alfred Hitchcock",
+        "filmes": [
+         "Psicose (1960)",
+         "Um Corpo que Cai (1958)"
+        ]
+       },
+       {
+        "influenciador": "Martin Scorsese",
+        "filmes": [
+         "O Lobo de Wall Street (2013)",
+         "Ilha do Medo (2010)",
+         "Os Bons Companheiros (1990)",
+         "Taxi Driver: Motorista de Táxi (1976)",
+         "Assassinos da Lua das Flores (2023)"
+        ]
+       }
+      ],
+      "numero_de_linhas": 2
+     }
+    }
+   ],
+   "evidencias": [
+    {
+     "de": {
+      "id": "Q41148",
+      "nome": "Martin Scorsese",
+      "rotulo": "Pessoa"
+     },
+     "tipo": "INFLUENCIOU",
+     "para": {
+      "id": "Q495980",
+      "nome": "Bong Joon-ho",
+      "rotulo": "Pessoa"
+     },
+     "propriedades": {
+      "evidencia": "No discurso do Oscar de 2020, Bong Joon-ho disse ter estudado os filmes de Martin Scorsese e citou a frase dele: 'o mais pessoal é o mais criativo'.",
+      "fonte": "curadoria"
+     }
+    },
+    {
+     "de": {
+      "id": "Q1392744",
+      "nome": "O Lobo de Wall Street",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q41148",
+      "nome": "Martin Scorsese",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q210364",
+      "nome": "Ilha do Medo",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q41148",
+      "nome": "Martin Scorsese",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q42047",
+      "nome": "Os Bons Companheiros",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q41148",
+      "nome": "Martin Scorsese",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q47221",
+      "nome": "Taxi Driver: Motorista de Táxi",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q41148",
+      "nome": "Martin Scorsese",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q66316924",
+      "nome": "Assassinos da Lua das Flores",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q41148",
+      "nome": "Martin Scorsese",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q7374",
+      "nome": "Alfred Hitchcock",
+      "rotulo": "Pessoa"
+     },
+     "tipo": "INFLUENCIOU",
+     "para": {
+      "id": "Q495980",
+      "nome": "Bong Joon-ho",
+      "rotulo": "Pessoa"
+     },
+     "propriedades": {
+      "evidencia": "Bong Joon-ho cita Alfred Hitchcock como uma de suas principais referências de suspense.",
+      "fonte": "curadoria"
+     }
+    },
+    {
+     "de": {
+      "id": "Q163038",
+      "nome": "Psicose",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q7374",
+      "nome": "Alfred Hitchcock",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q202548",
+      "nome": "Um Corpo que Cai",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q7374",
+      "nome": "Alfred Hitchcock",
+      "rotulo": "Pessoa"
+     }
+    }
+   ],
+   "segundos": 18.5
+  }
+ },
+ "Quem atuou em O Auto da Compadecida (2000)?": {
+  "quando": "12/12/2026 00:13",
+  "saida": {
+   "resposta": "Os atores que atuaram no filme **O Auto da Compadecida** (2000) presentes na base de dados são:\n\n* **Matheus Nachtergaele** (*O Auto da Compadecida* → tem no elenco → *Matheus Nachtergaele*)\n* **Selton Mello** (*O Auto da Compadecida* → tem no elenco → *Selton Mello*)\n* **Fernanda Montenegro** (*O Auto da Compadecida* → tem no elenco → *Fernanda Montenegro*)\n* **Lima Duarte** (*O Auto da Compadecida* → tem no elenco → *Lima Duarte*)\n* **Marco Nanini** (*O Auto da Compadecida* → tem no elenco → *Marco Nanini*)",
+   "passos": [
+    {
+     "ferramenta": "detalhes_filme",
+     "argumentos": {
+      "filme": "O Auto da Compadecida"
+     },
+     "resultado": {
+      "filme": {
+       "ano": 2000,
+       "duracao": 104,
+       "grupo": "brasil",
+       "id": "Q3282983",
+       "imdb": "tt0271383",
+       "nota_imdb": 8.6,
+       "paises": [
+        "Brasil"
+       ],
+       "titulo": "O Auto da Compadecida",
+       "titulo_en": "O Auto da Compadecida",
+       "titulo_original": "O Auto da Compadecida",
+       "votos_imdb": 22399
+      },
+      "diretores": [
+       "Guel Arraes"
+      ],
+      "roteiristas": [
+       "Adriana Falcão"
+      ],
+      "elenco": [
+       "Fernanda Montenegro",
+       "Lima Duarte",
+       "Marco Nanini",
+       "Matheus Nachtergaele",
+       "Selton Mello"
+      ],
+      "generos": [
+       "Comédia"
+      ]
+     }
+    }
+   ],
+   "evidencias": [
+    {
+     "de": {
+      "id": "Q3282983",
+      "nome": "O Auto da Compadecida",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q10292585",
+      "nome": "Guel Arraes",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q3282983",
+      "nome": "O Auto da Compadecida",
+      "rotulo": "Filme"
+     },
+     "tipo": "ROTEIRIZADO_POR",
+     "para": {
+      "id": "Q4685494",
+      "nome": "Adriana Falcão",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q3282983",
+      "nome": "O Auto da Compadecida",
+      "rotulo": "Filme"
+     },
+     "tipo": "TEM_NO_ELENCO",
+     "para": {
+      "id": "Q335455",
+      "nome": "Fernanda Montenegro",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q3282983",
+      "nome": "O Auto da Compadecida",
+      "rotulo": "Filme"
+     },
+     "tipo": "TEM_NO_ELENCO",
+     "para": {
+      "id": "Q1791430",
+      "nome": "Lima Duarte",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q3282983",
+      "nome": "O Auto da Compadecida",
+      "rotulo": "Filme"
+     },
+     "tipo": "TEM_NO_ELENCO",
+     "para": {
+      "id": "Q5102955",
+      "nome": "Marco Nanini",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q3282983",
+      "nome": "O Auto da Compadecida",
+      "rotulo": "Filme"
+     },
+     "tipo": "TEM_NO_ELENCO",
+     "para": {
+      "id": "Q2456161",
+      "nome": "Matheus Nachtergaele",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q3282983",
+      "nome": "O Auto da Compadecida",
+      "rotulo": "Filme"
+     },
+     "tipo": "TEM_NO_ELENCO",
+     "para": {
+      "id": "Q4289700",
+      "nome": "Selton Mello",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q3282983",
+      "nome": "O Auto da Compadecida",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q157443",
+      "nome": "Comédia",
+      "rotulo": "Genero"
+     }
+    }
+   ],
+   "segundos": 3.9
+  }
+ },
+ "SEM GRAFO: Quem atuou em O Auto da Compadecida (2000)?": {
+  "quando": "12/12/2026 00:13",
+  "saida": {
+   "resposta": "O filme **O Auto da Compadecida** (2000), dirigido por Guel Arraes e baseado na famosa peça de Ariano Suassuna, conta com um dos elencos mais marcantes do cinema brasileiro.\n\nOs principais atores e seus respectivos personagens são:\n\n**Protagonistas:**\n* **Matheus Nachtergaele** como João Grilo\n* **Selton Mello** como Chicó\n\n**Entidades Divinas e Infernais:**\n* **Fernanda Montenegro** como Nossa Senhora (A Compadecida)\n* **Maurício Gonçalves** como Jesus Cristo / Manuel\n* **Luís Melo** como O Diabo\n\n**Habitantes de Taperoá e Núcleo do Seringal:**\n* **Denise Fraga** como Dora (esposa do padeiro)\n* **Diogo Vilela** como Eurico (o padeiro)\n* **Marco Nanini** como Severino de Aracaju (o capitão dos cangaceiros)\n* **Lima Duarte** como o Bispo\n* **Rogério Cardoso** como o Padre João\n* **Paulo Goulart** como Major Antônio Morais\n* **Virginia Cavendish** como Rosinha (filha do Major)\n* **Bruno Garcia** como Vicentão (o machão da cidade)\n* **Aramis Trindade** como Cabo 70",
+   "segundos": 5.4
+  }
+ },
+ "Quem dirigiu Cinema, Aspirinas e Urubus?": {
+  "quando": "12/12/2026 00:13",
+  "saida": {
+   "resposta": "O filme **Cinema, Aspirinas e Urubus** foi dirigido por **Marcelo Gomes**.\n\n**Caminho no grafo:**\n* Cinema, Aspirinas e Urubus → dirigido por → Marcelo Gomes",
+   "passos": [
+    {
+     "ferramenta": "detalhes_filme",
+     "argumentos": {
+      "filme": "Cinema, Aspirinas e Urubus"
+     },
+     "resultado": {
+      "filme": {
+       "ano": 2005,
+       "duracao": 104,
+       "grupo": "brasil",
+       "id": "Q3284549",
+       "imdb": "tt0373760",
+       "nota_imdb": 7.3,
+       "paises": [
+        "Brasil"
+       ],
+       "titulo": "Cinema, Aspirinas e Urubus",
+       "titulo_en": "Cinema, Aspirins and Vultures",
+       "titulo_original": "Cinema, Aspirinas e Urubus",
+       "votos_imdb": 3442
+      },
+      "diretores": [
+       "Marcelo Gomes"
+      ],
+      "elenco": [
+       "João Miguel Serrano Leonelli"
+      ],
+      "generos": [
+       "Aventura",
+       "Drama"
+      ]
+     }
+    }
+   ],
+   "evidencias": [
+    {
+     "de": {
+      "id": "Q3284549",
+      "nome": "Cinema, Aspirinas e Urubus",
+      "rotulo": "Filme"
+     },
+     "tipo": "DIRIGIDO_POR",
+     "para": {
+      "id": "Q6756559",
+      "nome": "Marcelo Gomes",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q3284549",
+      "nome": "Cinema, Aspirinas e Urubus",
+      "rotulo": "Filme"
+     },
+     "tipo": "TEM_NO_ELENCO",
+     "para": {
+      "id": "Q6298260",
+      "nome": "João Miguel Serrano Leonelli",
+      "rotulo": "Pessoa"
+     }
+    },
+    {
+     "de": {
+      "id": "Q3284549",
+      "nome": "Cinema, Aspirinas e Urubus",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q319221",
+      "nome": "Aventura",
+      "rotulo": "Genero"
+     }
+    },
+    {
+     "de": {
+      "id": "Q3284549",
+      "nome": "Cinema, Aspirinas e Urubus",
+      "rotulo": "Filme"
+     },
+     "tipo": "DO_GENERO",
+     "para": {
+      "id": "Q130232",
+      "nome": "Drama",
+      "rotulo": "Genero"
+     }
+    }
+   ],
+   "segundos": 2.8
+  }
+ },
+ "SEM GRAFO: Quem dirigiu Cinema, Aspirinas e Urubus?": {
+  "quando": "12/12/2026 00:14",
+  "saida": {
+   "resposta": "O filme *Cinema, Aspirinas e Urubus* (2005) foi dirigido pelo cineasta brasileiro **Marcelo Gomes**. É o seu primeiro longa-metragem de ficção e um dos filmes mais aclamados do cinema nacional dos anos 2000.",
+   "segundos": 32.7
+  }
+ }
+}
