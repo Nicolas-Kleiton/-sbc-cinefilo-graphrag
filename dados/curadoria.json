@@ -1,5 +1,5 @@
 {
- "descricao": "Fatos acrescentados à mão, que o Wikidata não registra: influências (com a evidência), uma sequência e os títulos usados no Brasil quando o Wikidata só tem o título original.",
+ "descricao": "Fatos acrescentados à mão, que o Wikidata não registra: influências (com a evidência), pessoas e créditos que faltavam, uma sequência e os títulos usados no Brasil quando o Wikidata só tem o título original.",
  "influenciou": [
   {
    "de": "Q2001",
@@ -30,6 +30,30 @@
    "de": "Q56005",
    "para": "Q548823",
    "evidencia": "Denis Villeneuve diz que Blade Runner, de Ridley Scott, marcou sua juventude, e dirigiu a continuação Blade Runner 2049."
+  }
+ ],
+ "pessoas": [
+  {
+   "id": "Q65165608",
+   "nome": "Juliano Dornelles",
+   "nascimento": 1980,
+   "nacionalidades": [
+    "Brasil"
+   ]
+  }
+ ],
+ "creditos": [
+  {
+   "filme": "Q63246555",
+   "tipo": "DIRIGIDO_POR",
+   "pessoa": "Q65165608",
+   "evidencia": "Bacurau (2019) foi dirigido por Kleber Mendonça Filho e Juliano Dornelles; o Wikidata registra só o primeiro."
+  },
+  {
+   "filme": "Q63246555",
+   "tipo": "ROTEIRIZADO_POR",
+   "pessoa": "Q65165608",
+   "evidencia": "O roteiro de Bacurau é de Kleber Mendonça Filho e Juliano Dornelles."
   }
  ],
  "sequencia_de": [

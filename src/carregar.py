@@ -62,6 +62,7 @@ def carregar_arestas(tipo, rotulo_de, rotulo_para, pares, propriedades=None):
 def carregar():
     base = json.loads(BASE.read_text(encoding="utf-8"))
     curadoria = json.loads(CURADORIA.read_text(encoding="utf-8"))
+    acrescentar_curadoria(base, curadoria)
 
     print("1. Limpando o banco e criando restrições e índices...")
     grafo.executar("MATCH (n) DETACH DELETE n")
@@ -107,6 +108,16 @@ def carregar():
     print("3. Aplicando as regras de inferência...")
     inferir()
     return conferir(base)
+
+
+def acrescentar_curadoria(base, curadoria):
+    """Junta à base as pessoas e os créditos que faltavam no Wikidata (ex.: codiretores)."""
+    existentes = {p["id"] for p in base["pessoas"]}
+    base["pessoas"] += [p for p in curadoria.get("pessoas", []) if p["id"] not in existentes]
+    for credito in curadoria.get("creditos", []):
+        par = [credito["filme"], credito["pessoa"]]
+        if par not in base["relacoes"][credito["tipo"]]:
+            base["relacoes"][credito["tipo"]].append(par)
 
 
 def inferir():
