@@ -51,6 +51,7 @@ Dicas:
   * Os prêmios de um filme e os de uma pessoa são arestas diferentes
     (o Oscar de melhor diretor costuma estar na Pessoa).
   * Filmes brasileiros: WHERE 'Brasil' IN f.paises
+  * Para a resposta mostrar o grafo, devolva também o caminho: MATCH p = (...) RETURN ..., p
 """
 
 # Pesos das regras de recomendação (cada regra é um motivo que pode ser explicado)
@@ -351,7 +352,7 @@ def recomendar(gostei, max_duracao=None, genero=None, ano_min=None, ano_max=None
 
     candidatos = sorted((c for c in info.values() if passa(c)),
                         key=lambda c: (-pontos[c["id"]], -(c["nota_imdb"] or 0)))
-    escolhidos = candidatos[:max(1, min(int(limite or 5), 10))]
+    escolhidos = _diversificar(candidatos, max(1, min(int(limite or 5), 10)))
     recomendacoes, todas_evidencias = [], []
     for c in escolhidos:
         principais = sorted(set(motivos[c["id"]]), key=lambda m: -_peso_do_motivo(m))
@@ -363,6 +364,33 @@ def recomendar(gostei, max_duracao=None, genero=None, ano_min=None, ano_max=None
                        "recomendacoes": recomendacoes,
                        "regras": "pontuação = soma dos pesos dos motivos; atributos comuns pesam menos"},
                       todas_evidencias)
+
+
+MAXIMO_POR_DIRETOR = 2
+
+
+def _diversificar(candidatos, limite):
+    """Escolhe os mais pontuados, mas no máximo 2 filmes do mesmo diretor.
+
+    Sem isso, "Gostei de Interestelar" devolveria só filmes do Nolan: corretos, mas
+    óbvios. Os filmes que sobram completam a lista se faltarem candidatos.
+    """
+    diretores = {l["id"]: l["diretores"] for l in grafo.executar("""
+        MATCH (f:Filme)-[:DIRIGIDO_POR]->(d:Pessoa) WHERE f.id IN $ids
+        RETURN f.id AS id, collect(d.id) AS diretores""", {"ids": [c["id"] for c in candidatos]})}
+    contagem = defaultdict(int)
+    escolhidos, reserva = [], []
+    for c in candidatos:
+        dirs = diretores.get(c["id"], [])
+        if all(contagem[d] < MAXIMO_POR_DIRETOR for d in dirs):
+            escolhidos.append(c)
+            for d in dirs:
+                contagem[d] += 1
+        else:
+            reserva.append(c)
+        if len(escolhidos) == limite:
+            return escolhidos
+    return escolhidos + reserva[:limite - len(escolhidos)]
 
 
 def _peso_do_motivo(motivo):
