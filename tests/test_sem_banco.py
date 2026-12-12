@@ -185,3 +185,35 @@ def test_cota_diaria_nao_tenta_de_novo(monkeypatch):
     with pytest.raises(assistente.CotaEsgotada):
         assistente._gerar(Cliente, [], None)
     assert Cliente.chamadas == 1
+
+
+def test_avaliacao_continua_de_onde_parou(monkeypatch, tmp_path):
+    perguntas = tmp_path / "perguntas.json"
+    perguntas.write_text(json.dumps({"perguntas": [
+        {"pergunta": f"P{i}", "categoria": "fato", "gabarito_cypher": "RETURN 1"} for i in range(3)]}),
+        encoding="utf-8")
+    monkeypatch.setattr(avaliar, "PERGUNTAS", perguntas)
+    monkeypatch.setattr(avaliar, "SAIDA", tmp_path / "resultados.json")
+    monkeypatch.setattr(avaliar, "RAIZ", tmp_path)
+    monkeypatch.setattr(avaliar, "PAUSA", 0)
+    monkeypatch.setattr(avaliar, "variantes_de_titulos", lambda: {})
+    monkeypatch.setattr(avaliar.grafo, "executar", lambda *a, **k: [{"item": "Nolan"}])
+    monkeypatch.setattr(sys, "argv", ["avaliar.py"])
+    chamadas = {"n": 0}
+
+    def perguntar(pergunta, historico=None):
+        chamadas["n"] += 1
+        if chamadas["n"] == 2:  # a cota acaba na 2ª pergunta
+            raise assistente.CotaEsgotada("acabou")
+        return {"resposta": "Nolan", "passos": [], "segundos": 0}
+
+    monkeypatch.setattr(assistente, "perguntar", perguntar)
+    monkeypatch.setattr(assistente, "perguntar_sem_grafo", lambda p: {"resposta": "?", "segundos": 0})
+    avaliar.main()
+    salvo = json.loads((tmp_path / "resultados.json").read_text(encoding="utf-8"))
+    assert salvo["respondidas"] == 1 and salvo["total"] == 3
+    avaliar.main()  # no dia seguinte: continua sem refazer a P0
+    salvo = json.loads((tmp_path / "resultados.json").read_text(encoding="utf-8"))
+    assert [r["pergunta"] for r in salvo["resultados"]] == ["P0", "P1", "P2"]
+    assert chamadas["n"] == 4
+    assert salvo["resumo"]["geral"]["com_grafo"] == 1.0
