@@ -38,9 +38,15 @@ Regras:
    consulta Cypher de leitura com consultar_cypher, seguindo exatamente o esquema abaixo.
    Se a consulta der erro ou voltar vazia, corrija e tente de novo (no máximo duas vezes).
    Use busca por texto normalizado (minúsculas, sem acento) com a propriedade 'busca'.
-6. Explique o porquê de cada recomendação ou conclusão citando o caminho no grafo, no formato
+   Sempre que possível, nomeie o padrão como caminho e devolva-o junto, para que a resposta
+   mostre o trecho do grafo usado. Exemplo:
+     MATCH p = (f:Filme)-[:DIRIGIDO_POR]->(d:Pessoa) WHERE d.busca CONTAINS 'nolan'
+     RETURN f.titulo AS filme, p
+6. Use o menor número possível de consultas. Quando uma ferramenta já tiver respondido à
+   pergunta, responda em seguida: não repita nem "confirme" o resultado com outra consulta.
+7. Explique o porquê de cada recomendação ou conclusão citando o caminho no grafo, no formato
    "Filme → dirigido por → Pessoa". Seja direto: use listas curtas quando houver vários itens.
-7. Não mostre ids (como Q12345) nem nomes de ferramentas na resposta final.
+8. Não mostre ids (como Q12345) nem nomes de ferramentas na resposta final.
 
 Esquema do grafo:
 {ferramentas.ESQUEMA}"""
@@ -55,13 +61,27 @@ def cliente():
     return genai.Client()
 
 
+class CotaEsgotada(RuntimeError):
+    """A cota diária da API acabou: não adianta tentar de novo agora."""
+
+
+def _cota_diaria(erro):
+    texto = str(erro).lower()
+    return "perday" in texto.replace(" ", "").replace("_", "") or "per day" in texto
+
+
 def _gerar(cli, conteudos, config, tentativas=3):
-    """Chama o modelo, esperando e tentando de novo se a cota por minuto estourar."""
+    """Chama o modelo. Se a cota POR MINUTO estourar, espera e tenta de novo;
+    se a cota DIÁRIA acabou, desiste na hora, com uma mensagem clara."""
     for i in range(tentativas):
         try:
             return cli.models.generate_content(model=MODELO, contents=conteudos, config=config)
         except errors.APIError as erro:
-            if getattr(erro, "code", None) in (429, 500, 503) and i < tentativas - 1:
+            codigo = getattr(erro, "code", None)
+            if codigo == 429 and _cota_diaria(erro):
+                raise CotaEsgotada(f"A cota diária do modelo {MODELO} acabou. Troque GEMINI_MODEL "
+                                   "no .env, use outra chave ou aguarde a cota renovar.") from erro
+            if codigo in (429, 500, 503) and i < tentativas - 1:
                 time.sleep(10 * (i + 1))
                 continue
             raise
