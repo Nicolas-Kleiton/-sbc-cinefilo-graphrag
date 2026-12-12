@@ -93,11 +93,13 @@ def _resumir(resultado, limite=4000):
     return texto if len(texto) <= limite else texto[:limite] + "... (resultado truncado)"
 
 
-def perguntar(pergunta, historico=None):
+def perguntar(pergunta, historico=None, ao_passo=None):
     """Responde com GraphRAG. Devolve um dict com resposta, passos e evidências.
 
     historico: lista de pares (pergunta, resposta) anteriores, para perguntas de
     continuação como "e qual deles é o mais curto?".
+    ao_passo: função opcional chamada a cada consulta ao grafo, para a interface
+    mostrar o andamento enquanto a resposta não fica pronta.
     """
     cli = cliente()
     config = types.GenerateContentConfig(
@@ -128,6 +130,8 @@ def perguntar(pergunta, historico=None):
             evidencias += resultado["evidencias"]
             passos.append({"ferramenta": chamada.name, "argumentos": argumentos,
                            "resultado": resultado["dados"]})
+            if ao_passo:
+                ao_passo(passos[-1])
             partes.append(types.Part.from_function_response(
                 name=chamada.name, response={"resultado": _resumir(resultado)}))
         conteudos.append(types.Content(role="user", parts=partes))
