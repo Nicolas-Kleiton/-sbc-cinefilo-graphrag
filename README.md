@@ -41,8 +41,9 @@ Outros comandos:
 | Comando | O que faz |
 |---|---|
 | `python src/assistente.py "sua pergunta"` | Pergunta pelo terminal e mostra as ferramentas usadas |
-| `python src/avaliar.py` | Roda a avaliação (com grafo × sem grafo) e grava `avaliacao/resultados.json` |
-| `python src/avaliar.py 3` | Avaliação rápida, só com as 3 primeiras perguntas |
+| `python src/avaliar.py` | Roda a avaliação (com grafo × sem grafo) e grava `avaliacao/resultados.json`; se a cota acabar, a próxima execução continua de onde parou |
+| `python src/avaliar.py 3` | Avalia só as próximas 3 perguntas que faltam |
+| `python src/avaliar.py --do-zero` | Descarta os resultados anteriores e recomeça |
 | `python -m pytest -q` | Testes que não precisam do banco nem da chave |
 | `python src/coletar_dados.py` | Baixa de novo os dados das fontes públicas (só para atualizar ou ampliar a base) |
 
@@ -242,7 +243,8 @@ docker-compose.yml         Memgraph 3.14 + Memgraph Lab
   uma resposta incompleta. As ferramentas prontas reduzem esse risco nas perguntas mais comuns.
 - O plano gratuito do Gemini limita as chamadas por minuto e por dia, e cada pergunta usa
   de 2 a 6 chamadas (uma por consulta ao grafo). Quando a cota diária acaba, o sistema avisa
-  em vez de insistir; para a avaliação completa (cerca de 90 chamadas) é preciso uma cota maior.
+  em vez de insistir, e a avaliação completa (cerca de 90 chamadas) pode ser feita em partes,
+  continuando de onde parou.
 
 ## Licença
 
