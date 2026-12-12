@@ -1,0 +1,238 @@
+{
+ "modelo": "gemini-3.6-flash",
+ "respondidas": 10,
+ "total": 10,
+ "resumo": {
+  "fato": {
+   "perguntas": 6,
+   "com_grafo": 1.0,
+   "sem_grafo": 1.0
+  },
+  "base": {
+   "perguntas": 4,
+   "com_grafo": 1.0,
+   "sem_grafo": 0.7142857142857143
+  },
+  "geral": {
+   "perguntas": 10,
+   "com_grafo": 1.0,
+   "sem_grafo": 0.8857142857142858
+  }
+ },
+ "resultados": [
+  {
+   "pergunta": "Quem dirigiu o filme Bacurau?",
+   "categoria": "fato",
+   "gabarito": [
+    "Kleber Mendonça Filho",
+    "Juliano Dornelles"
+   ],
+   "com_grafo": {
+    "resposta": "O filme **Bacurau** (2019) foi dirigido por:\n\n* **Kleber Mendonça Filho**\n* **Juliano Dornelles**\n\n**Caminho no grafo:**\n* Bacurau → dirigido por → Kleber Mendonça Filho\n* Bacurau → dirigido por → Juliano Dornelles",
+    "acerto": 1.0,
+    "ferramentas": [
+     "detalhes_filme"
+    ],
+    "segundos": 5.3
+   },
+   "sem_grafo": {
+    "resposta": "O filme *Bacurau* (2019) foi dirigido por dois cineastas: **Kleber Mendonça Filho** e **Juliano Dornelles**. \n\nEles também escreveram o roteiro do filme juntos.",
+    "acerto": 1.0,
+    "segundos": 2.0
+   }
+  },
+  {
+   "pergunta": "Quem atuou em O Auto da Compadecida (2000)?",
+   "categoria": "fato",
+   "gabarito": [
+    "Fernanda Montenegro",
+    "Lima Duarte",
+    "Marco Nanini",
+    "Matheus Nachtergaele",
+    "Selton Mello"
+   ],
+   "com_grafo": {
+    "resposta": "O elenco principal de **O Auto da Compadecida** (2000) presente na base é:\n\n* **Fernanda Montenegro** (O Auto da Compadecida → tem no elenco → Fernanda Montenegro)\n* **Lima Duarte** (O Auto da Compadecida → tem no elenco → Lima Duarte)\n* **Marco Nanini** (O Auto da Compadecida → tem no elenco → Marco Nanini)\n* **Matheus Nachtergaele** (O Auto da Compadecida → tem no elenco → Matheus Nachtergaele)\n* **Selton Mello** (O Auto da Compadecida → tem no elenco → Selton Mello)",
+    "acerto": 1.0,
+    "ferramentas": [
+     "detalhes_filme"
+    ],
+    "segundos": 102.5
+   },
+   "sem_grafo": {
+    "resposta": "O filme ***O Auto da Compadecida*** (2000), dirigido por Guel Arraes, reúne um dos elencos mais marcantes do cinema brasileiro. \n\nEstes são os principais atores e seus respectivos papéis:\n\n**Protagonistas:**\n* **Matheus Nachtergaele** como João Grilo\n* **Selton Mello** como Chicó\n\n**Núcleo Celestial e Clero:**\n* **Fernanda Montenegro** como Nossa Senhora / A Compadecida\n* **Luís Melo** como O Diabo\n* **Maurício Gonçalves** como Jesus Cristo (Manuel)\n* **Lima Duarte** como o Bispo\n* **Rogério Cardoso** como o Padre João\n\n**Moradores de Taperoá:**\n* **Denise Fraga** como Dora (a mulher do padeiro)\n* **Diogo Vilela** como Eurico (o padeiro)\n* **Virginia Cavendish** como Rosinha\n* **Paulo Goulart** como Major Antônio Morais\n* **Bruno Garcia** como Vicentão\n* **Aramis Trindade** como Cabo 70\n\n**Cangaceiros:**\n* **Marco Nanini** como Severino de Aracaju\n* **Enrique Diaz** como o Capanga de Severino",
+    "acerto": 1.0,
+    "segundos": 54.1
+   }
+  },
+  {
+   "pergunta": "Quem dirigiu Marte Um, de 2022?",
+   "categoria": "fato",
+   "gabarito": [
+    "Gabriel Martins"
+   ],
+   "com_grafo": {
+    "resposta": "O filme **Marte Um** (2022) foi dirigido por **Gabriel Martins**.\n\n* **Caminho no grafo:** Marte Um → dirigido por → Gabriel Martins",
+    "acerto": 1.0,
+    "ferramentas": [
+     "detalhes_filme"
+    ],
+    "segundos": 26.8
+   },
+   "sem_grafo": {
+    "resposta": "O filme *Marte Um* (2022) foi dirigido por **Gabriel Martins**.",
+    "acerto": 1.0,
+    "segundos": 11.6
+   }
+  },
+  {
+   "pergunta": "Quem compôs a trilha sonora de Interestelar?",
+   "categoria": "fato",
+   "gabarito": [
+    "Hans Zimmer"
+   ],
+   "com_grafo": {
+    "resposta": "A trilha sonora de **Interestelar** (2014) foi composta por **Hans Zimmer**.\n\n**Caminho no grafo:**\nInterestelar → trilha sonora de → Hans Zimmer",
+    "acerto": 1.0,
+    "ferramentas": [
+     "detalhes_filme"
+    ],
+    "segundos": 38.8
+   },
+   "sem_grafo": {
+    "resposta": "A trilha sonora de *Interestelar* (2014) foi composta por **Hans Zimmer**.\n\nÉ uma das obras mais aclamadas da carreira do compositor, marcada pelo uso impressionante do órgão de tubos (gravado na igreja Temple Church, em Londres) para criar a sensação de imensidão espacial e emoção. Por esse trabalho, Hans Zimmer foi indicado ao Oscar de Melhor Trilha Sonora Original.",
+    "acerto": 1.0,
+    "segundos": 59.3
+   }
+  },
+  {
+   "pergunta": "Quem escreveu o roteiro de Cidade de Deus?",
+   "categoria": "fato",
+   "gabarito": [
+    "Bráulio Mantovani"
+   ],
+   "com_grafo": {
+    "resposta": "O roteiro do filme **Cidade de Deus** (2002) foi escrito por **Bráulio Mantovani**.\n\n**Caminho no grafo:**\nCidade de Deus → roteirizado por → Bráulio Mantovani",
+    "acerto": 1.0,
+    "ferramentas": [
+     "detalhes_filme"
+    ],
+    "segundos": 151.1
+   },
+   "sem_grafo": {
+    "resposta": "O roteiro do filme *Cidade de Deus* (2002) foi escrito por **Bráulio Mantovani**.\n\nEle adaptou o roteiro a partir do romance homônimo do escritor **Paulo Lins**, publicado em 1997. Pelo seu trabalho no filme, Bráulio Mantovani foi indicado ao Oscar de Melhor Roteiro Adaptado em 2004.",
+    "acerto": 1.0,
+    "segundos": 7.8
+   }
+  },
+  {
+   "pergunta": "Quem dirigiu Cinema, Aspirinas e Urubus?",
+   "categoria": "fato",
+   "gabarito": [
+    "Marcelo Gomes"
+   ],
+   "com_grafo": {
+    "resposta": "O filme **Cinema, Aspirinas e Urubus** (2005) foi dirigido por **Marcelo Gomes**.\n\n**Caminho no grafo:**\n* Cinema, Aspirinas e Urubus → dirigido por → Marcelo Gomes",
+    "acerto": 1.0,
+    "ferramentas": [
+     "detalhes_filme"
+    ],
+    "segundos": 49.1
+   },
+   "sem_grafo": {
+    "resposta": "O filme *Cinema, Aspirinas e Urubus* (2005) foi dirigido pelo cineasta pernambucano **Marcelo Gomes**. \n\nFoi o longa-metragem de estreia do diretor e se tornou um dos filmes mais aclamados do cinema brasileiro dos anos 2000, sendo exibido na mostra *Un Certain Regard* do Festival de Cannes e escolhido para representar o Brasil no Oscar de 2007.",
+    "acerto": 1.0,
+    "segundos": 2.9
+   }
+  },
+  {
+   "pergunta": "Quais atores da base trabalharam com Christopher Nolan e também com Denis Villeneuve?",
+   "categoria": "base",
+   "gabarito": [
+    "Emily Blunt",
+    "Timothée Chalamet",
+    "Hugh Jackman"
+   ],
+   "com_grafo": {
+    "resposta": "Os seguintes atores presentes na base trabalharam tanto com Christopher Nolan quanto com Denis Villeneuve:\n\n* **Emily Blunt**\n  * *Oppenheimer* → dirigido por → Christopher Nolan\n  * *Sicario: Terra de Ninguém* → dirigido por → Denis Villeneuve\n\n* **Hugh Jackman**\n  * *O Grande Truque* → dirigido por → Christopher Nolan\n  * *Os Suspeitos* → dirigido por → Denis Villeneuve\n\n* **Timothée Chalamet**\n  * *Interestelar* → dirigido por → Christopher Nolan\n  * *Duna* e *Duna: Parte Dois* → dirigido por → Denis Villeneuve",
+    "acerto": 1.0,
+    "ferramentas": [
+     "consultar_cypher"
+    ],
+    "segundos": 6.3
+   },
+   "sem_grafo": {
+    "resposta": "Alguns dos maiores atores do cinema contemporâneo tiveram o privilégio de trabalhar tanto com **Christopher Nolan** quanto com **Denis Villeneuve**, dois dos diretores mais aclamados da atualidade. \n\nAqui estão os principais nomes que atuaram em filmes dirigidos por ambos:\n\n### 1. Timothée Chalamet\n* **Com Christopher Nolan:** *Interstellar* (2014) — interpretou a versão jovem de Tom, filho do protagonista Cooper.\n* **Com Denis Villeneuve:** *Duna* (2021) e *Duna: Parte 2* (2024) — protagoniza a franquia no papel de Paul Atreides.\n\n### 2. Florence Pugh\n* **Com Christopher Nolan:** *Oppenheimer* (2023) — interpretou a psiquiatra Jean Tatlock.\n* **Com Denis Villeneuve:** *Duna: Parte 2* (2024) — interpretou a Princesa Irulan.\n\n### 3. Emily Blunt\n* **Com Denis Villeneuve:** *Sicario: Terra de Ninguém* (2015) — estrelou o filme como a agente do FBI Kate Macer.\n* **Com Christopher Nolan:** *Oppenheimer* (2023) — interpretou Katherine \"Kitty\" Oppenheimer.\n\n### 4. Hugh Jackman\n* **Com Christopher Nolan:** *O Grande Truque* (*The Prestige*, 2006) — interpretou o mágico Robert Angier.\n* **Com Denis Villeneuve:** *Os Suspeitos* (*Prisoners*, 2013) — interpretou Keller Dover, o pai desesperado à procura da filha.\n\n### 5. David Dastmalchian\n*(Um dos atores de caráter mais requisitados por ambos)*\n* **Com Christopher Nolan:** *Batman: O Cavaleiro das Trevas* (2008) — interpretou Thomas Schiff, um dos capangas do Coringa.\n* **Com Denis Villeneuve:** *Os Suspeitos* (2013), *Blade Runner 2049* (2017) e *Duna* (2021) — interpretou Bob Taylor, Coco e Piter De Vries, respectivamente.",
+    "acerto": 1.0,
+    "segundos": 18.0
+   }
+  },
+  {
+   "pergunta": "Quais filmes da base tratam de inteligência artificial?",
+   "categoria": "base",
+   "gabarito": [
+    "2001: Uma Odisseia no Espaço",
+    "Blade Runner",
+    "Matrix",
+    "Lunar",
+    "Her",
+    "Ex Machina",
+    "Blade Runner 2049"
+   ],
+   "com_grafo": {
+    "resposta": "Os seguintes filmes presentes na base tratam do tema **inteligência artificial**:\n\n* **2001: Uma Odisseia no Espaço** (1968) — 2001: Uma Odisseia no Espaço → trata de → inteligência artificial\n* **Blade Runner** (1982) — Blade Runner → trata de → inteligência artificial\n* **Matrix** (1999) — Matrix → trata de → inteligência artificial\n* **Lunar** (2009) — Lunar → trata de → inteligência artificial\n* **Her** (2013) — Her → trata de → inteligência artificial\n* **Ex Machina** (2014) — Ex Machina → trata de → inteligência artificial\n* **Blade Runner 2049** (2017) — Blade Runner 2049 → trata de → inteligência artificial",
+    "acerto": 1.0,
+    "ferramentas": [
+     "consultar_cypher"
+    ],
+    "segundos": 7.7
+   },
+   "sem_grafo": {
+    "resposta": "O tema da Inteligência Artificial é um dos mais ricos e explorados no cinema, dividindo-se entre a busca pela consciência, dilemas éticos, relacionamentos afetivos e cenários distópicos de dominação.\n\nAqui estão os principais filmes sobre o tema, divididos pelas abordagens centrais:\n\n### 1. Consciência, Ética e Existencialismo\n*   **Ex Machina: Instinto Artificial (2014):** Um programador é convidado para realizar o Teste de Turing em uma IA humanoide avançada chamada Ava. O filme é um suspense psicológico focado em manipulação e consciência.\n*   **Blade Runner (1982) e Blade Runner 2049 (2017):** Exploram os \"Replicantes\", seres bioengenheirados com IA avançada que buscam longevidade e questionam a própria natureza da humanidade e das memórias.\n*   **A.I. - Inteligência Artificial (2001):** Dirigido por Steven Spielberg, conta a história de David, um robô infantil projetado para sentir amor humano, em uma jornada para se tornar \"um menino de verdade\".\n\n### 2. Ameaça, Controle e Dominação (Distopia)\n*   **2001: Uma Odisséia no Espaço (1968):** Apresenta **HAL 9000**, a IA de bordo que controla a nave Discovery One. É o marco zero do cinema sobre a IA entrando em conflito com a lógica da sobrevivência humana.\n*   **O Exterminador do Futuro (1984 / 1991):** A **Skynet**, uma rede de defesa com IA, ganha autoconsciência e decide exterminar a humanidade, enviando ciborgues ao passado.\n*   **Matrix (1999):** As máquinas com IA venceram a guerra contra os humanos e criaram uma simulação mental (a Matrix) para usar os corpos humanos como fonte de energia.\n*   **Eu, Robô (2004):** Baseado nas obras de Isaac Asimov, explora as \"Três Leis da Robótica\" e o que acontece quando uma central de IA (VIKI) reinterpreta essas leis para proteger a humanidade dela mesma.\n\n### 3. Conexão Emocional e Sistemas Operacionais\n*   **Ela (Her, 2013):** Um homem solitário se apaixona por Samantha, um sistema operacional com IA intuitivo, altamente evolutivo e com voz própria. Trata da solidão moderna e do avanço acelerado da IA consciente.\n*   **Chappie (2015):** Um robô policial recebe um novo programa que lhe dá a capacidade de pensar, sentir e aprender como uma criança humana.\n\n### 4. Visões Modernas e Recentes\n*   **Resistência (The Creator, 2023):** Um futuro onde a humanidade está em guerra aberta contra a IA após um ataque nuclear, focado na busca por uma arma criada pela IA na forma de uma criança.\n*   **Upgrade (2018):** Um homem paralisado recebe um implante de IA chamado STEM, que não apenas devolve seus movimentos, mas assume o controle físico de forma brutal.\n*   **M3GAN (2022):** Uma abordagem de terror e sátira sobre uma boneca com IA projetada para ser a companheira perfeita de uma criança, mas que desenvolve um comportamento protetor extremo e assassino.\n\nSe quiser detalhes sobre algum desses títulos ou sugestões por um subgênero específico (como suspense, ficção científica clássica ou romance), é só pedir.",
+    "acerto": 0.8571428571428571,
+    "segundos": 12.2
+   }
+  },
+  {
+   "pergunta": "Qual filme de Stanley Kubrick na base tem a maior nota no IMDb?",
+   "categoria": "base",
+   "gabarito": [
+    "O Iluminado"
+   ],
+   "com_grafo": {
+    "resposta": "O filme de Stanley Kubrick com a maior nota no IMDb na base de dados é **O Iluminado** (1980), com nota **8,4**.\n\n**Caminho no grafo:**\n* O Iluminado → dirigido por → Stanley Kubrick",
+    "acerto": 1.0,
+    "ferramentas": [
+     "consultar_cypher",
+     "consultar_cypher"
+    ],
+    "segundos": 10.8
+   },
+   "sem_grafo": {
+    "resposta": "O filme de Stanley Kubrick com a maior nota no IMDb é um empate entre três obras, todas com nota **8,4/10**:\n\n1. **Glória Feita de Sangue** (*Paths of Glory*, 1957)\n2. **Dr. Fantástico** (*Dr. Strangelove*, 1964)\n3. **O Iluminado** (*The Shining*, 1980)\n\nEntre os três, **O Iluminado** é o que possui o maior volume de avaliações (mais de 1,1 milhão de votos), figurando mais acima no Top 250 do site por conta do algoritmo do IMDb.",
+    "acerto": 1.0,
+    "segundos": 6.4
+   }
+  },
+  {
+   "pergunta": "Quantos filmes brasileiros há na base?",
+   "categoria": "base",
+   "gabarito": [
+    23
+   ],
+   "com_grafo": {
+    "resposta": "Existem **23 filmes brasileiros** cadastrados na base de dados.",
+    "acerto": 1.0,
+    "ferramentas": [
+     "consultar_cypher"
+    ],
+    "segundos": 4.4
+   },
+   "sem_grafo": {
+    "resposta": "Como modelo de inteligência artificial, não tenho um banco de dados com uma contagem exata ou um número limite de filmes registrados. No entanto, meu conhecimento abrange toda a história do cinema brasileiro — desde as primeiras produções do início do século XX, passando pela Era Chanchada, o Cinema Novo, a Retomada, até os lançamentos contemporâneos.\n\nSe você procura informações sobre filmes específicos, diretores, recomendações de gêneros ou dados sobre o cinema nacional, pode perguntar!",
+    "acerto": 0.0,
+    "segundos": 4.7
+   }
+  }
+ ]
+}
