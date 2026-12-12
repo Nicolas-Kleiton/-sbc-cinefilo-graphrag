@@ -105,7 +105,8 @@ que o sistema mostra ao usuário:
 | mesma produtora | 0,5 × raridade |
 
 A **raridade** funciona como no TF-IDF: ter "Drama" em comum (gênero de 87 filmes) diz pouco;
-ter "viagem no tempo" em comum diz muito. A pessoa também pode filtrar por duração, gênero
+ter "viagem no tempo" em comum diz muito. Para a lista não ficar óbvia, entram no máximo
+**dois filmes do mesmo diretor**. A pessoa também pode filtrar por duração, gênero
 (incluindo os subgêneros), ano e filmes brasileiros.
 
 ### Segurança (guardrails)
@@ -176,7 +177,8 @@ são menos conhecidos internacionalmente, e é justamente sobre eles que um LLM 
 - **IMDb Non-Commercial Datasets** (datasets.imdbws.com, arquivo `title.ratings`): nota e
   número de votos, cruzados pelo código do IMDb que o Wikidata guarda. Uso acadêmico.
 - **Curadoria própria** (`dados/curadoria.json`): seis influências entre diretores, cada uma
-  com a evidência que a justifica; uma sequência que faltava (Duna → Duna: Parte Dois); e os
+  com a evidência que a justifica; créditos que faltavam (Juliano Dornelles, codiretor e
+  corroteirista de Bacurau); uma sequência que faltava (Duna → Duna: Parte Dois); e os
   títulos usados no Brasil quando o Wikidata só tinha o título original.
 
 Os dados já vêm prontos em `dados/base.json` (coletados em 10/12/2026). O script
@@ -238,8 +240,9 @@ docker-compose.yml         Memgraph 3.14 + Memgraph Lab
 - O Text-to-Cypher pode gerar consultas erradas; a trava impede danos ao grafo, e o LLM
   recebe o erro para corrigir, mas uma consulta válida e mal formulada ainda pode trazer
   uma resposta incompleta. As ferramentas prontas reduzem esse risco nas perguntas mais comuns.
-- O plano gratuito do Gemini limita as chamadas por minuto; a avaliação espera alguns
-  segundos entre as perguntas por isso.
+- O plano gratuito do Gemini limita as chamadas por minuto e por dia, e cada pergunta usa
+  de 2 a 6 chamadas (uma por consulta ao grafo). Quando a cota diária acaba, o sistema avisa
+  em vez de insistir; para a avaliação completa (cerca de 90 chamadas) é preciso uma cota maior.
 
 ## Licença
 
