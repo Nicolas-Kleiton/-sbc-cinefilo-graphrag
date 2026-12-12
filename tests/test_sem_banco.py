@@ -217,3 +217,51 @@ def test_avaliacao_continua_de_onde_parou(monkeypatch, tmp_path):
     assert [r["pergunta"] for r in salvo["resultados"]] == ["P0", "P1", "P2"]
     assert chamadas["n"] == 4
     assert salvo["resumo"]["geral"]["com_grafo"] == 1.0
+
+
+def test_avaliacao_sem_nenhuma_resposta_nao_grava(monkeypatch, tmp_path):
+    """Se a cota acaba já na 1ª pergunta, não fica um arquivo vazio (que quebrava a interface)."""
+    perguntas = tmp_path / "perguntas.json"
+    perguntas.write_text(json.dumps({"perguntas": [
+        {"pergunta": "P0", "categoria": "fato", "gabarito_cypher": "RETURN 1"}]}), encoding="utf-8")
+    monkeypatch.setattr(avaliar, "PERGUNTAS", perguntas)
+    monkeypatch.setattr(avaliar, "SAIDA", tmp_path / "resultados.json")
+    monkeypatch.setattr(avaliar, "RAIZ", tmp_path)
+    monkeypatch.setattr(avaliar, "variantes_de_titulos", lambda: {})
+    monkeypatch.setattr(avaliar.grafo, "executar", lambda *a, **k: [{"item": "Nolan"}])
+    monkeypatch.setattr(sys, "argv", ["avaliar.py"])
+
+    def sem_cota(*_a, **_k):
+        raise assistente.CotaEsgotada("acabou")
+
+    monkeypatch.setattr(assistente, "perguntar", sem_cota)
+    avaliar.main()
+    assert not (tmp_path / "resultados.json").exists()
+
+
+# --------------------------------------------------------------------------- textos explicativos
+def test_texto_influencia_respeita_o_sentido():
+    # Nolan e Cuarón ligados por uma influência em comum (Kubrick)
+    assert ferramentas.texto_influencia([("Stanley Kubrick", "Christopher Nolan"),
+                                         ("Stanley Kubrick", "Alfonso Cuarón")]) == \
+        "influência: Stanley Kubrick influenciou Christopher Nolan e Alfonso Cuarón"
+    # cadeia A -> B -> C
+    assert ferramentas.texto_influencia([("A", "B"), ("B", "C")]) == "influência: A influenciou B; B influenciou C"
+
+
+def test_motivos_repetidos_viram_um_so():
+    motivos = {}
+    ferramentas._anotar_motivo(motivos, ("DIRIGIDO_POR", "Q1"), "mesmo diretor: Nolan", "como em {}",
+                               "Interestelar", 3.0)
+    ferramentas._anotar_motivo(motivos, ("DIRIGIDO_POR", "Q1"), "mesmo diretor: Nolan", "como em {}",
+                               "A Origem", 3.0)
+    ferramentas._anotar_motivo(motivos, ("DO_GENERO", "Q2"), "mesmo gênero: Drama", "como em {}",
+                               "Interestelar", 0.4)
+    assert ferramentas.textos_dos_motivos(motivos) == [
+        "mesmo diretor: Nolan (como em A Origem e Interestelar)",
+        "mesmo gênero: Drama (como em Interestelar)"]
+
+
+def test_passo_no_sentido_da_aresta():
+    assert grafo.texto_do_passo("Stanley Kubrick", "INFLUENCIOU", "Christopher Nolan") == \
+        "Stanley Kubrick —INFLUENCIOU→ Christopher Nolan"
