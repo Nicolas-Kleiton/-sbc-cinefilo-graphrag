@@ -94,7 +94,8 @@ def test_base_coerente():
 
 def test_perguntas_de_avaliacao_sao_leitura():
     perguntas = json.loads((RAIZ / "avaliacao" / "perguntas.json").read_text(encoding="utf-8"))["perguntas"]
-    assert len(perguntas) >= 20
+    assert len(perguntas) >= 10
+    assert {p["categoria"] for p in perguntas} == {"fato", "base"}
     for p in perguntas:
         grafo.validar_somente_leitura(p["gabarito_cypher"])
         assert p["categoria"] in ("fato", "base")

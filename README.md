@@ -194,13 +194,13 @@ Os dados já vêm prontos em `dados/base.json` (coletados em 10/12/2026). O scri
 
 ## Avaliação
 
-`avaliacao/perguntas.json` tem 22 perguntas. O **gabarito de cada uma é uma consulta Cypher**
+`avaliacao/perguntas.json` tem 10 perguntas. O **gabarito de cada uma é uma consulta Cypher**
 no próprio grafo. O script `src/avaliar.py` faz cada pergunta ao Cinéfilo e ao mesmo LLM sem o
 grafo e mede a fração dos itens do gabarito que aparece em cada resposta.
 
-- **fato** (10 perguntas): perguntas gerais sobre cinema, justas para os dois sistemas
+- **fato** (6 perguntas): perguntas gerais sobre cinema, justas para os dois sistemas
   (ex.: "Quem dirigiu Cinema, Aspirinas e Urubus?").
-- **base** (12 perguntas): perguntas sobre o acervo do Cinéfilo (ex.: "Quantos filmes
+- **base** (4 perguntas): perguntas sobre o acervo do Cinéfilo (ex.: "Quantos filmes
   brasileiros há na base?"). O LLM sozinho não tem como saber o acervo, então essa categoria
   mostra o que só o grafo responde, e não deve ser lida como "o LLM erra".
 
@@ -249,8 +249,8 @@ docker-compose.yml         Memgraph 3.14 + Memgraph Lab
   uma resposta incompleta. As ferramentas prontas reduzem esse risco nas perguntas mais comuns.
 - O plano gratuito do Gemini limita as chamadas por minuto e por dia, e cada pergunta usa
   de 2 a 6 chamadas (uma por consulta ao grafo). Quando a cota diária acaba, o sistema avisa
-  em vez de insistir, e a avaliação completa (cerca de 90 chamadas) pode ser feita em partes,
-  continuando de onde parou.
+  em vez de insistir, e a avaliação (cerca de 40 chamadas) pode ser feita em partes,
+  continuando de onde parou. Por isso a avaliação tem só 10 perguntas.
 
 ## Licença
 
