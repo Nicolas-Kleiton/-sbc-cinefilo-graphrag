@@ -126,6 +126,15 @@ def test_visualizacao():
     assert visualizacao.texto_da_evidencia(e) == "Interestelar → dirigido por → Christopher Nolan"
 
 
+def test_visualizacao_escura_sem_fundo_branco():
+    e = {"de": {"id": "Q1", "nome": "Interestelar", "rotulo": "Filme"}, "tipo": "DIRIGIDO_POR",
+         "para": {"id": "Q2", "nome": "Christopher Nolan", "rotulo": "Pessoa"}}
+    pagina = visualizacao.html_do_grafo([e], escuro=True)
+    assert "Christopher Nolan" in pagina
+    assert visualizacao.FUNDO_ESCURO in pagina and visualizacao.CORES_ESCURO["Filme"] in pagina
+    assert visualizacao.CORES_ESCURO["Pessoa"] in visualizacao.legenda_html(escuro=True)
+
+
 # --------------------------------------------------------------------------- laço do agente
 class ClienteFalso:
     """Imita o Gemini: na 1ª chamada pede uma ferramenta; na 2ª, responde em texto."""
@@ -154,8 +163,10 @@ def test_laco_do_agente(monkeypatch):
         "evidencias": [{"de": {"id": "Q13417189", "nome": "Interestelar", "rotulo": "Filme"},
                         "tipo": "DIRIGIDO_POR", "para": {"id": "Q25191", "nome": "Christopher Nolan",
                                                          "rotulo": "Pessoa"}}]}})
-    saida = assistente.perguntar("Interestelar está na base?")
+    andamento = []
+    saida = assistente.perguntar("Interestelar está na base?", ao_passo=andamento.append)
     assert saida["resposta"] == "Interestelar está na base."
+    assert [p["ferramenta"] for p in andamento] == ["buscar"]  # a interface vê cada consulta
     assert [p["ferramenta"] for p in saida["passos"]] == ["buscar"]
     assert len(saida["evidencias"]) == 1
 
@@ -266,3 +277,60 @@ def test_motivos_repetidos_viram_um_so():
 def test_passo_no_sentido_da_aresta():
     assert grafo.texto_do_passo("Stanley Kubrick", "INFLUENCIOU", "Christopher Nolan") == \
         "Stanley Kubrick —INFLUENCIOU→ Christopher Nolan"
+
+
+# --------------------------------------------------------------------------- interface
+def _grafo_conectado(monkeypatch):
+    class Motorista:
+        def verify_connectivity(self):
+            pass
+
+    monkeypatch.setattr(grafo, "driver", lambda: Motorista())
+    monkeypatch.setattr(grafo, "executar", lambda c, p=None: [{"n": 0}] if "count(r)" in c else [])
+
+
+def _app():
+    import streamlit as st
+    from streamlit.testing.v1 import AppTest
+    st.cache_data.clear()  # o estado do grafo fica em cache entre execuções
+    return AppTest.from_file(str(RAIZ / "app.py"), default_timeout=30)
+
+
+def test_interface_abre_na_tela_inicial(monkeypatch):
+    _grafo_conectado(monkeypatch)
+    at = _app()
+    at.run()
+    assert not at.exception
+    assert any("O que vamos" in m.value for m in at.markdown)
+    assert len([b for b in at.button if b.key and b.key.startswith("sugestao_")]) == 6
+
+
+def test_interface_avisa_quando_a_cota_acaba(monkeypatch):
+    _grafo_conectado(monkeypatch)
+
+    def sem_cota(*args, **kwargs):
+        raise assistente.CotaEsgotada("acabou")
+
+    monkeypatch.setattr(assistente, "perguntar", sem_cota)
+    at = _app()
+    at.session_state["pergunta_pendente"] = "Quem dirigiu Bacurau?"
+    at.run()
+    assert not at.exception
+    assert any("cota diária" in w.value for w in at.warning)
+
+
+def test_interface_mostra_resposta_e_andamento(monkeypatch):
+    _grafo_conectado(monkeypatch)
+    passo = {"ferramenta": "detalhes_filme", "argumentos": {"filme": "Bacurau"}, "resultado": {}}
+
+    def perguntar(pergunta, historico=None, ao_passo=None):
+        ao_passo(passo)
+        return {"resposta": "Bacurau foi dirigido por Kleber Mendonça Filho.", "passos": [passo],
+                "evidencias": [], "segundos": 1.0}
+
+    monkeypatch.setattr(assistente, "perguntar", perguntar)
+    at = _app()
+    at.session_state["pergunta_pendente"] = "Quem dirigiu Bacurau?"
+    at.run()
+    assert not at.exception
+    assert any("Kleber Mendonça Filho" in m.value for m in at.markdown)
