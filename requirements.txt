@@ -1,6 +1,6 @@
 neo4j>=5.8,<6
-google-genai>=1.0
-streamlit>=1.40
+google-genai>=3.9  # versões antigas não guardam as assinaturas de raciocínio do Gemini 3
+streamlit>=1.50
 pyvis>=0.3.2
 python-dotenv>=1.0
 requests>=2.31
