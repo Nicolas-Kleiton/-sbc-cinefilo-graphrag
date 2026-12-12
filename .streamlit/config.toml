@@ -1,0 +1,20 @@
+# Visual do Cinéfilo: tema escuro de sala de cinema, com destaque dourado
+[theme]
+base = "dark"
+primaryColor = "#E8A33D"
+backgroundColor = "#101015"
+secondaryBackgroundColor = "#1B1B23"
+textColor = "#ECEAE4"
+borderColor = "#2C2C38"
+baseRadius = "0.75rem"
+headingFont = "serif"
+
+[theme.sidebar]
+backgroundColor = "#0A0A0E"
+secondaryBackgroundColor = "#17171E"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
