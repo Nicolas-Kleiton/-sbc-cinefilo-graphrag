@@ -36,6 +36,21 @@ streamlit run app.py        # abre em http://localhost:8501
 
 O Memgraph Lab, para ver o grafo inteiro e rodar Cypher à mão, fica em http://localhost:3000.
 
+### A interface
+
+Quatro páginas, no menu do topo:
+
+- **Conversar:** perguntas em linguagem natural. Enquanto o Cinéfilo pensa, a tela mostra cada
+  consulta ao grafo; depois, em "Por que essa resposta?", aparecem o trecho do grafo, os fatos
+  usados e as consultas feitas. A opção **Comparar com o LLM sem grafo**, na barra lateral, mostra
+  a resposta do mesmo modelo sem o grafo, lado a lado.
+- **Explorar:** ficha de um filme ou de uma pessoa, com o desenho do grafo e, para filmes,
+  recomendações calculadas direto no grafo. Não usa o LLM, então não gasta cota.
+- **Avaliação:** o resultado de `python src/avaliar.py`, com as respostas lado a lado.
+- **Como funciona:** a arquitetura, a base, as regras e as fontes, para quem chega agora.
+
+Se a cota diária do Gemini acabar, a conversa avisa e a página Explorar continua funcionando.
+
 Outros comandos:
 
 | Comando | O que faz |
@@ -204,14 +219,16 @@ grafo e mede a fração dos itens do gabarito que aparece em cada resposta.
   brasileiros há na base?"). O LLM sozinho não tem como saber o acervo, então essa categoria
   mostra o que só o grafo responde, e não deve ser lida como "o LLM erra".
 
-Os resultados aparecem na aba **Avaliação** da interface.
+Os resultados aparecem na página **Avaliação** da interface.
 
 ---
 
 ## Estrutura
 
 ```
-app.py                     interface Streamlit (perguntar, explorar o grafo, avaliação)
+app.py                     interface Streamlit (conversar, explorar, avaliação, como funciona)
+assets/                    logo do Cinéfilo
+.streamlit/config.toml     tema visual da interface
 Cinefilo_GraphRAG.ipynb    notebook da apresentação, com as saídas salvas
 src/
   coletar_dados.py         coleta no Wikidata e no IMDb → dados/base.json
