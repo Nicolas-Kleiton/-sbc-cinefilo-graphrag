@@ -3,7 +3,6 @@
 services:
   memgraph:
     image: memgraph/memgraph:3.14.0
-    container_name: memgraph
     ports:
       - "7687:7687"
       - "7444:7444"
@@ -11,7 +10,6 @@ services:
       - mg_lib:/var/lib/memgraph
   lab:
     image: memgraph/lab:3.14.2
-    container_name: memgraph-lab
     ports:
       - "3000:3000"
     depends_on:
